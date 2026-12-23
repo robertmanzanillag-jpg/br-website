@@ -39,7 +39,7 @@ const flip=u=>{run++;const back=1-face();turn+=180;for(const t of T){paint(t,bac
 const order=[...Array(17)].map((_,k)=>T.filter(t=>(t.x*7+t.y*13)%17===k));
 const sweep=u=>{const me=++run,n=face();let k=0,t0=0;const f=t=>{if(me!==run)return;t0||=t;for(;k<17&&k*13<=t-t0;k++)for(const t of order[k])paint(t,n,u);if(k<17)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const meta=v=>[place(v),v.views&&v.views+' views',mins(D[v.id])].filter(Boolean).join(', ');
-const show=async(v,move)=>{if(!v||v===want)return;want=v;const L=G[g],i=L.indexOf(v);$('vn').textContent=name(v.title);$('vm').textContent=meta(v);$('vc').textContent=`${i+1} of ${L.length}`;
+const show=async(v,move)=>{if(!v||v===want)return;want=v;const L=G[g],i=L.indexOf(v);$('vn').textContent=name(v.title);$('vm').textContent=meta(v);$('vc').textContent=i<0?'':`${i+1} of ${L.length}`;
  [...F.children].forEach((e,j)=>e.classList.toggle('on',j===i));if(move)reveal(i);label();
  screen()};
 const busy=()=>on||!seen||document.hidden||!!document.querySelector('dialog[open]');
@@ -96,9 +96,9 @@ let pr=0;const f2=()=>{if(!pr&&on)pr=requestAnimationFrame(()=>{pr=0;follow()})}
 $('vp').onclick=$('wall').onclick=()=>{if(on!==want)play(want)};
 
 window.BRV={ALL,D,play,name,mins,place,ready};
-(async()=>{let d;if(live){const[a,b,c]=await Promise.all([list('UULP'+CH),list('UULF'+CH),list(RAVES)]);d={popular:a,radio:b.filter(isRadio),live:c}}else{Object.keys(G).forEach(load);d=await(await fetch('videos-snapshot.json')).json()}
+(async()=>{let d;if(live){const[a,b,c]=await Promise.all(['UULP'+CH,'UULF'+CH,RAVES].map(p=>list(p).catch(e=>(console.warn('Playlist',p,e),[]))));if(!a.length&&!b.length&&!c.length)throw'no videos';d={popular:a.length?a:b,radio:b.filter(isRadio),live:c}}else{Object.keys(G).forEach(load);d=await(await fetch('videos-snapshot.json')).json()}
  {const m=new Map();for(const k of['radio','live','popular'])d[k].forEach(x=>{const o=m.get(x.id);o?o.views??=x.views:m.set(x.id,x)});ALL.push(...m.values());for(const k in d)if(G[k])d[k]=d[k].map(x=>m.get(x.id))}
- for(const k in G)G[k]=d[k].slice(0,MAX);Object.assign(D,d.durations);tab('popular');dispatchEvent(new Event('sets'));
+ for(const k in G)G[k]=d[k].slice(0,MAX);Object.assign(D,d.durations);tab(['popular','radio','live'].find(k=>G[k]?.length)||'popular');dispatchEvent(new Event('sets'));
  if(live){const ids=ALL.map(v=>v.id);for(let i=0;i<ids.length;i+=45)Object.assign(D,(await(await fetch('/api/youtube/durations?ids='+ids.slice(i,i+45).join(','))).json()).durations);
   document.querySelectorAll('#flow li').forEach(l=>l.querySelector('em').textContent=mins(D[G[g][+l.dataset.i].id]));if(want)$('vm').textContent=meta(want)}
 })().catch(e=>console.warn('Videos',e));

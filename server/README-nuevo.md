@@ -6,7 +6,7 @@ One line in the server entry file, **after** `const app = express()` and `compre
 `express.static(...)`, before any other page route and before the catch-all that answers unknown addresses:
 
 ```js
-app.use((await import('./server/nuevo-routes.js')).default());
+try { app.use((await import('./server/nuevo-routes.js')).default()); } catch (e) { console.error('new site is off:', e.message); }
 ```
 
 Needs Node 18 or newer. It only answers GET and HEAD; everything it does not know passes on to the old site.

@@ -1,9 +1,9 @@
 /* Server side of the new site. Mount it with one line, before express.static and before any catch-all (see README-nuevo.md):
-     app.use((await import('./server/nuevo-routes.js')).default());
+     try { app.use((await import('./server/nuevo-routes.js')).default()); } catch (e) { console.error('new site is off:', e.message); }
    It answers only GET and HEAD, keeps nothing but an hour of public event data in memory, and never throws. */
 import express from 'express';
 import { existsSync, readFileSync } from 'node:fs';
-import { BASE, NOINDEX, KONG_EVENTS } from './nuevo-config.js';
+import { BASE, NOINDEX, FINAL, KONG_EVENTS } from './nuevo-config.js';
 import { DIR, SH, normalise, byDate, today, page, render, front, source } from './nuevo-pages.js';
 
 const HOUR = 36e5, RETRY = 5 * 6e4, STRIPE = ['success', 'session_id', 'canceled', 'cancelled'];
@@ -78,6 +78,20 @@ export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = pr
     if (req.path !== right) return res.redirect(301, right + query(req.query));
     mark(res); html(res, 200, render(src(), page('event', e.id, { events: d.events }), { events: d.events }));
   }));
+
+  /* the front page, the events page and the sitemap follow the live list too, so nothing is announced after its night */
+  const fresh = (path, type, draw) => { let kept = '', made = ''; r.get(at(path), safe(async (req, res, nx) => {
+    if (req.path !== at(path)) return nx();
+    const d = await events(), k = (d.updated || 'saved') + today();
+    if (k !== kept) { made = draw(d.events); kept = k; }
+    mark(res); res.set({ 'Content-Type': type, 'Cache-Control': 'no-cache' }).send(made);
+  })); };
+  const text = 'text/html; charset=utf-8';
+  fresh('', text, ev => front(source(), { events: ev }));
+  fresh('events/', text, ev => render(src(), page('events', null, { events: ev }), { events: ev }));
+  fresh('sitemap.xml', 'application/xml; charset=utf-8', ev => { const s = readFileSync(DIR + 'sitemap.xml', 'utf8');
+    const more = ev.map(e => `${FINAL}events/${SH.eslug(e)}/`).filter(u => !s.includes(`<loc>${SH.esc(u)}</loc>`));
+    return s.replace('</urlset>', more.map(u => `  <url><loc>${SH.esc(u)}</loc></url>\n`).join('') + '</urlset>'); });
 
   const notFound = () => { try { return readFileSync(DIR + '404.html', 'utf8'); } catch { return 'Not found'; } };
   const lost = (req, res) => { mark(res); html(res, 404, notFound()); };

@@ -87,7 +87,7 @@ export const page = (k, id, data = {}) => {
   const body = X ? String(X[2] || '') : k === 'gallery' ? V.albums(data.albums, () => '') : ['academy', 'about', 'faq'].includes(k) ? V[k]() : data.legal?.[k] ? V.legal(data.legal[k]) : '';
   const o = make({ path: k + '/', title: t, lead: l, doc: DT[k] || t + ' | Black Room', body, crumbs: crumbs([t, k + '/']) });
   if (k === 'events') o.ld = ev.filter(e => !old(e)).map(e => eventLD(e, FINAL + `events/${SH.eslug(e)}/`));
-  if (k === 'about') o.desc = home;
+  if (k === 'about') o.desc = cut(`About Black Room, Miami: ${l} Live events, a radio station, resident DJs and an academy.`);
   if (k === 'residents') o.desc = `${l} Meet ${Object.values(R).map(r => r.n).join(', ')}.`;
   return o;
 };
