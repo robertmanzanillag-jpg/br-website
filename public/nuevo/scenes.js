@@ -209,6 +209,7 @@ const S=add(box,c,{lazy:true,draw,build,plain,busy:()=>next||Math.abs(goal-rot)>
 {
 const c=$('globe'),box=$('world');
 const C={LA:['Los Angeles',34.05,-118.24,-1],MI:['Miami',25.76,-80.19,1],NY:['New York',40.71,-74,1],MX:['Mexico City',19.43,-99.13,-1],MD:['Madrid',40.42,-3.7,1],CA:['Caracas',10.48,-66.9,1],ME:['Medellín',6.24,-75.58,-1],BO:['Bogotá',4.71,-74.07,1],LI:['Lima',-12.05,-77.04,-1],LP:['La Paz',-16.49,-68.12,1],SA:['Santiago',-33.45,-70.67,-1],BA:['Buenos Aires',-34.6,-58.38,1]};
+const LAND={'Los Angeles':'usa','New York':'usa',Miami:'usa','Mexico City':'mexico',Madrid:'spain',Caracas:'venezuela','Medellín':'colombia','Bogotá':'colombia',Lima:'peru','La Paz':'bolivia',Santiago:'chile','Buenos Aires':'argentina'};
 let g,sc,cam,pm,am,v,lab=[];
 const build=async s=>{sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(28,1,.1,20);cam.position.z=4.7;s.r.setClearColor(0,0);v=new THREE.Vector3();
 g=new THREE.Group();sc.add(g);const V=(la,lo,R=1)=>{const a=la*Math.PI/180,b=lo*Math.PI/180;return new THREE.Vector3(R*Math.cos(a)*Math.sin(b),R*Math.sin(a),R*Math.cos(a)*Math.cos(b))};
@@ -220,11 +221,11 @@ await nap();const im=new Image();im.src=base+'land.png';await im.decode();{const
 am=new THREE.ShaderMaterial({transparent:true,uniforms:{t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float t;varying vec2 u;void main(){float k=fract(u.x-t*.35);gl_FragColor=vec4(mix(vec3(.86,.13,.08),vec3(1.,.82,.62),smoothstep(.86,1.,k)),1.);}'});
 const arcs=[];for(const s of['LA-MI','NY-MI','LA-MX','MX-MI','NY-MD','CA-MD','MI-CA','MI-ME','CA-BO','ME-BO','ME-LI','BO-LP','LI-LP','LI-SA','LP-BA','LP-SA','SA-BA']){const[a,b]=s.split('-').map(k=>V(C[k][1],C[k][2])),L=a.angleTo(b),P=[];for(let i=0;i<=24;i++){const k=i/24;P.push(a.clone().lerp(b,k).normalize().multiplyScalar(1.004+L*.24*4*k*(1-k)))}arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),40,.0055,6))}
 g.add(new THREE.Mesh(weld(arcs),am));await nap();
-const pins=[];lab=Object.values(C).map(k=>{const p=V(k[1],k[2],1.006),b=k[0]==='Miami'?1.8:1;pins.push(new THREE.SphereGeometry(.017*b,12,10).translate(p.x,p.y,p.z));const s=el('span','',box);s.textContent=k[0];if(b>1)s.style.cssText='font-size:19px;font-weight:800';return{p,s,d:k[3]}});
+const pins=[];lab=Object.values(C).map(k=>{const p=V(k[1],k[2],1.006),b=k[0]==='Miami'?1.8:1;pins.push(new THREE.SphereGeometry(.017*b,12,10).translate(p.x,p.y,p.z));const s=el('a','',box);s.textContent=k[0];s.href='videos/?country='+LAND[k[0]];if(b>1)s.style.cssText='font-size:19px;font-weight:800';return{p,s,d:k[3]}});
 g.add(new THREE.Mesh(weld(pins),new THREE.MeshBasicMaterial({color:0xfff1e2})))};
 const draw=t=>{if(!S.ok)return;const m=!calm.matches;fit(S,c,cam);const W=S.w;pm.uniforms.s.value=W*S.q*.0075;am.uniforms.t.value=m?t:0;
  cam.updateMatrixWorld();g.rotation.set(.04,62*Math.PI/180+(m?Math.sin(t*.25)*.32:0),0);g.updateMatrixWorld();
- for(const l of lab){v.copy(l.p).applyMatrix4(g.matrixWorld);const o=sat((v.z-.1)*8);put(l.s,'opacity',+o.toFixed(2));if(!o)continue;v.project(cam);const x=(v.x*.5+.5)*W,y=(.5-v.y*.5)*W;put(l.s,'transform',`translate(${(x+l.d*11).toFixed(1)}px,${y.toFixed(1)}px) translate(${l.d<0?-100:0}%,-50%)`)}
+ for(const l of lab){v.copy(l.p).applyMatrix4(g.matrixWorld);const o=sat((v.z-.1)*8);put(l.s,'opacity',+o.toFixed(2));put(l.s,'visibility',o>.3?'visible':'hidden');if(!o)continue;v.project(cam);const x=(v.x*.5+.5)*W,y=(.5-v.y*.5)*W;put(l.s,'transform',`translate(${(x+l.d*11).toFixed(1)}px,${y.toFixed(1)}px) translate(${l.d<0?-100:0}%,-50%)`)}
  S.r.render(sc,cam)};
 const S=add(box,c,{lazy:true,draw,build,plain(){const u=el('ul','cities',box);u.setAttribute('aria-label','Cities');Object.values(C).forEach(k=>el('li',k[0]==='Miami'?'big mi':'big',u).textContent=k[0])}});sized(S,c);
 }

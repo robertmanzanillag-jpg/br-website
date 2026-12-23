@@ -172,7 +172,7 @@ main,footer{transition:opacity .18s}.out main,.out footer{opacity:0}
 #tv.dock{right:max(20px,env(safe-area-inset-right));bottom:76px;width:min(420px,calc(100vw - 40px));aspect-ratio:16/9;box-shadow:0 0 0 5px var(--ink),0 20px 60px #000}#tv.dock #ctl{top:calc(100% + 5px)}
 @media(max-width:900px){#sets{display:block;min-height:0;padding-top:90px}.show{display:flex;flex-direction:column;align-items:stretch;gap:20px}.show>div:first-child{display:contents}#jump{order:-2;margin:0;gap:6px}#jump button{padding:0 13px;font-size:15px}#slot{order:-1;max-width:none}.txt{padding-top:44px}.show h2{min-height:0;font-size:clamp(50px,13vw,96px)}#vm{margin:8px 0 18px}.row{margin-top:0}#flow li{flex-basis:44vw}}
 </style>
-<section id="sets" data-p="home videos" aria-label="Videos">
+<section id="sets" data-p="home" aria-label="Videos">
   <div class="in">
     <div class="show">
       <div><div id="jump" role="group" aria-label="Video type"><button aria-pressed="true" data-g="popular">Most watched</button><button aria-pressed="false" data-g="radio">Radio</button><button aria-pressed="false" data-g="live">Live events</button></div>
@@ -242,7 +242,7 @@ main,footer{transition:opacity .18s}.out main,.out footer{opacity:0}
 .nums div{display:flex;align-items:baseline;gap:16px}.nums dd{order:-1;font-size:clamp(64px,8vw,120px);}.nums dt{font-size:20px}
 .world{position:relative;aspect-ratio:1}
 .world canvas{position:absolute;inset:0;width:100%;height:100%}
-.world span{position:absolute;left:0;top:0;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000,0 0 4px #000}
+.world a{position:absolute;left:0;top:0;padding:9px 0;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;text-shadow:0 0 4px #000,0 0 4px #000}.world a:hover{color:var(--hot)}
 @media(max-width:820px){#net .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="net" data-p="home about">
@@ -279,7 +279,7 @@ footer{background:var(--red);padding-block:clamp(48px,7vw,96px) 28px}
 .mon{display:flex;align-items:center;gap:8px}.mon button,.lb button{width:48px;height:48px;border:1.5px solid #5a5250;background:none;color:inherit;padding:12px;cursor:pointer}.mon button:hover,.lb button:hover{background:var(--ink);color:#0a0605}.mon b{font-size:22px;min-width:9em;text-align:center}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,100px);align-items:start}
 .prose p{max-width:62ch}.prose p+p{margin-top:18px}.prose h2,.prose h3{margin:40px 0 14px}.prose h3{font-size:22px;font-weight:700}.prose li{max-width:60ch;margin:8px 0}.prose ul{padding-left:20px;list-style:disc}.prose .lead{font-size:clamp(21px,1.9vw,27px);line-height:1.4}
-.mas{columns:4 240px;column-gap:10px}.mas button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:#171110;cursor:zoom-in;break-inside:avoid}.mas img{width:100%;height:auto;transition:opacity .2s}.mas button:hover img{opacity:.75}
+.mas{columns:4 240px;column-gap:10px}.mas button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:#171110;cursor:zoom-in;break-inside:avoid}#mas{columns:auto;display:flex;flex-wrap:wrap;gap:8px;--rh:clamp(104px,14.4vw,205px)}#mas::after{content:"";flex:1e4 1 0}#mas button{flex:var(--r) 1 calc(var(--r)*var(--rh));width:auto;margin:0;aspect-ratio:var(--r)}#mas img{height:100%;object-fit:cover}#mas img:not([src]){visibility:hidden}#mm{min-height:1px}.mas img{width:100%;height:auto;transition:opacity .2s}.mas button:hover img{opacity:.75}
 .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:28px}.clips video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;display:block}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding-block:22px;border-top:2px solid #3a302d;align-items:baseline}.steps b{font-size:clamp(34px,4vw,60px)}
@@ -289,6 +289,45 @@ details{border-top:2px solid #3a302d}details:last-of-type{border-bottom:2px soli
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:22px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:1fr}.cal .dn,.cal .no,.cal .e0{display:none}.cal>*{min-height:0}.steps li{grid-template-columns:minmax(0,1fr);gap:6px}.mon b{min-width:0;font-size:19px}.mas{columns:2;column-gap:6px}.mas button{margin-bottom:6px}}
 </style>
+<style>
+/* map of the videos page */
+#worldv{position:relative;overflow:hidden;padding-block:clamp(28px,4vw,60px) clamp(30px,5vw,80px)}
+.mapw{position:relative;width:min(1500px,100%,(100vh - 84px)*1.44);margin-inline:auto}
+#mapc{position:relative;width:100%}#mapc svg{display:block;width:100%;height:auto;overflow:visible}.dots{-webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000)}
+.dots{fill:none;stroke:#4b403c;stroke-width:.62;stroke-linecap:round}
+.c{cursor:pointer}.c path{transition:transform .45s cubic-bezier(.2,.8,.2,1),fill .2s}
+.sd{fill:#8d0d0a;transform:translateY(calc(var(--i)*var(--e,var(--d))*-1px))}.sd:first-child{fill:#2a0403}
+.tp{fill:var(--ink);stroke:#0a0605;stroke-width:.32;stroke-linejoin:round;transform:translateY(calc(var(--e,var(--d))*-1px))}
+#mapc:not(.in3) .c{--e:.2}.c.up,.c:hover{--e:calc(var(--d) + 1.6)}#mapc .up .tp{fill:var(--hot)}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;min-height:32px;text-decoration:none;font-weight:700;font-size:clamp(13px,1.35vw,20px);line-height:1;white-space:nowrap;text-shadow:0 0 5px #000,0 0 5px #000,0 0 9px #000;transform:translateY(-50%)}
+.pin span{font-weight:500;color:var(--mute)}.pin.sl{transform:translate(-100%,-50%)}.pin.sc{transform:translate(-50%,-50%)}
+.pin[data-c=usa]{color:#0a0605;text-shadow:none;font-size:clamp(14px,1.9vw,28px);pointer-events:none}.pin[data-c=usa] span{color:#5c4f4a}
+.pin.up{color:var(--hot)}.pin.up[data-c=usa]{color:#0a0605}
+.mapt{position:absolute;left:var(--g);bottom:5%;width:min(27%,400px);pointer-events:none}.mapt h2{font-size:clamp(44px,6vw,96px)}.mapt p{margin-top:14px;font-size:clamp(16px,1.4vw,21px);line-height:1.35}.mapt #mapw{margin-top:4px;color:var(--mute)}
+#mapl{display:none;list-style:none;margin:0;padding:0}
+#rows{padding-bottom:clamp(20px,4vw,60px)}
+.crow{padding-block:clamp(34px,4.2vw,66px) 0;scroll-margin-top:0}
+.chead{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,36px)}.chead>div:not(.cnav){flex:1}
+.chead h2{font-size:clamp(46px,6.6vw,104px);outline:0}.chead p{margin-top:10px;color:var(--mute);font-size:18px;display:inline-block;margin-right:14px}
+.cico{flex:none;width:clamp(74px,10vw,150px);overflow:visible}.cico .c{cursor:default}.cico .c:hover{--e:var(--d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:0 15px;border:1.5px solid #5a5250;background:none;color:inherit;font:600 16px "Familjen Grotesk",Arial,sans-serif;cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:#0a0605;border-color:var(--ink)}
+.cnav{display:flex;gap:8px}.cnav button{width:48px;height:48px;padding:12px;border:1.5px solid #5a5250;background:none;color:var(--ink);cursor:pointer}.cnav button:hover:enabled{background:var(--ink);color:#0a0605}.cnav button:disabled{opacity:.3;cursor:default}
+.ctrack{list-style:none;margin:0;display:flex;gap:clamp(10px,1.2vw,20px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:24px max(var(--g),(100% - 1240px)/2) 14px;scroll-padding-inline:max(var(--g),(100% - 1240px)/2)}.ctrack::-webkit-scrollbar{display:none}
+.ctrack li{flex:0 0 clamp(236px,25vw,392px);scroll-snap-align:start}
+.vc{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.vc:hover .th{box-shadow:0 0 0 5px var(--hot)}.vc:hover img{opacity:1}.vc strong{display:block;margin-top:14px;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vc small{display:block;margin-top:2px;font-size:15px;color:var(--mute)}
+.vc .th b{font-size:84px}
+.hit .tp{animation:hit 1.8s ease-out}@keyframes hit{0%,40%{fill:var(--hot)}}
+/* the player as a cinema */
+#shade{position:fixed;inset:0;z-index:39;background:#000d}#shade[hidden]{display:none}
+#tv.cine{z-index:40;left:50%;top:50%;width:min(1240px,calc(100vw - 2*var(--g)),calc((100vh - 170px)*16/9));aspect-ratio:16/9;transform:translate(-50%,calc(-50% - 24px))}
+#tm[hidden]{display:none!important}
+@media(max-width:820px){.mapt{position:static;width:auto;padding:0 var(--g) 6px}.mapt #mapw{display:none}.mapw{display:flex;flex-direction:column}.mapt{order:-1}#mapc{width:106%}.pin{gap:5px;font-size:13px}.pin[data-c=usa]{font-size:15px}
+#mapl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:18px var(--g) 0}#mapl a{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1.5px solid #3a302d;text-decoration:none;font-weight:600}#mapl span{color:var(--mute)}
+.cnav{display:none}.chead{align-items:center}.ctrack li{flex-basis:68vw}.vc .th b{font-size:60px}#tv.cine{width:calc(100vw - 16px)}}
+</style>
+<section id="worldv" data-p="videos" aria-label="Videos by country"><div class="mapw"><div id="mapc"></div><div class="mapt" aria-live="polite"><h2 id="mapn">Pick a country</h2><p id="mapt">Every set, by the country it was played in.</p><p id="mapw"></p></div></div><ul id="mapl"></ul></section>
+<div id="rows" data-p="videos"></div>
 <section id="allsets" data-p="videos" class="bandp"><div class="in"><div class="hd"><h2>Every set</h2><label style="flex:0 1 340px"><span style="display:block;margin-bottom:6px;font-weight:600">Find a DJ or city</span><input class="fld" id="vq" type="search" autocomplete="off"></label></div><ul class="grid" id="vg" style="--ar:16/9"></ul><div class="more"><button class="btn" id="vmore">Show more</button></div></div></section>
 <section id="calendar-s" data-p="events" class="bandp"><div class="in"><div class="hd"><h2>Calendar</h2><div class="mon"><button id="cp" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><b id="cm"></b><button id="cx" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button></div></div><div class="cal" id="cal"></div></div></section>
 <section id="past" data-p="events" class="bandp"><div class="in"><h2>Past nights</h2><ul class="grid" id="pn"></ul></div></section>
@@ -308,7 +347,8 @@ dialog{color:var(--ink);border:0;padding:0;max-width:none;max-height:none}dialog
 <dialog class="sheet" id="sheet"><header><b class="big" id="st"></b><button class="x">Close</button></header><div id="sb" style="display:contents"></div></dialog>
 <dialog class="sheet" id="cart"><header><b class="big">Your cart</b><button class="x">Close</button></header><div class="bd" id="cl"></div><div class="tot"><span>Subtotal</span><span id="ct"></span></div><footer><button class="btn" id="co">Check out</button><p id="cmsg" role="status" style="margin-top:12px"></p></footer></dialog>
 <dialog class="lb" id="lb" aria-label="Photo"><img id="li" alt=""><div><span id="lc"></span><button id="lp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><button id="ln" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button><button class="x">Close</button></div></dialog>
-<aside id="tv" hidden aria-label="Video player"><div id="fr"></div><div id="ctl"><button id="tp" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4v18H4zM21 3v18L9 12z"/></svg></button><button id="tb" aria-label="Back to videos"><span id="tn"></span></button><button id="tq" aria-label="Next set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h4v18h-4zM3 3v18l12-9z"/></svg></button><button id="tx" aria-label="Close player">Close</button></div></aside>
+<div id="shade" hidden></div>
+<aside id="tv" hidden aria-label="Video player"><div id="fr"></div><div id="ctl"><button id="tp" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4v18H4zM21 3v18L9 12z"/></svg></button><button id="tb" aria-label="Back to videos"><span id="tn"></span></button><button id="tq" aria-label="Next set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h4v18h-4zM3 3v18l12-9z"/></svg></button><button id="tm" hidden>Minimize</button><button id="tx" aria-label="Close player">Close</button></div></aside>
 <footer>
   <div class="in">
     <div class="sub"><h2>Hear it first</h2>
@@ -342,6 +382,7 @@ let was=t0;document.addEventListener('visibilitychange',()=>{if(document.hidden)
 <script src="scenes.js"></script>
 <script src="events.js"></script>
 <script src="videos.js"></script>
+<script src="map.js"></script>
 <script src="media.js"></script>
 <script src="extras.js"></script>
 <script src="pages.js"></script>

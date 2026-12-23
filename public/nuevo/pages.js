@@ -5,8 +5,10 @@ const $=i=>document.getElementById(i),live=window.BR_LIVE!==false,{esc,iso,nice,
 const J=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw r.status;return r.json()}),main=document.querySelector('main'),pg=$('pg');
 const arrow=(l,d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${d}"/></svg>`;
 /* pictures: the site's own files when live, a saved sample in this preview */
-const packed={},pack=f=>packed[f]??=J(f).then(o=>{for(const k in o)o[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]),c=>c.charCodeAt(0))],{type:'image/jpeg'}));return o});
-const src=async(kind,k,url)=>live?url:(await pack(kind==='g:'?'pics-gallery.json':'pics.json'))[kind+k]||'';
+const packed={},pack=f=>packed[f]??=J(f).then(o=>{for(const k in o)o[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]),c=>c.charCodeAt(0))],{type:f.startsWith('ph/')?'image/avif':'image/jpeg'}));return o});
+const src=async(kind,k,url)=>live?url:kind==='g:'?(await pack(packOf(k)))[k]||'':(await pack('pics.json'))[kind+k]||'';
+/* the offline preview keeps its photos in packs of 60 per album */
+const where=new Map(),packOf=k=>where.get(k)||'ph/covers.json';
 const seen=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const m=e.target,u=await src(m.dataset.k,m.dataset.v,m.dataset.u);if(!u){m.closest('button,li')?.remove();return}if(live&&m.dataset.k==='g:'){const n=[];m.onerror=()=>{const x=n.length<4&&BRM.fallback?.(m.dataset.v,800,m.src);if(x&&!n.includes(x)&&x!==m.src){n.push(x);m.src=x}else{m.onerror=null;(m.closest('[data-lb]')||m).remove()}}}m.src=u}),{rootMargin:'500px'});
 const pic=(kind,k,url,alt='')=>`<img data-k="${kind}" data-v="${esc(k)}" data-u="${esc(url)}" alt="${esc(alt)}">`;
 const wake=r=>r.querySelectorAll('img[data-k]').forEach(i=>seen.observe(i));
@@ -59,7 +61,7 @@ const when=e=>`${nice(iso(e))}, ${iso(e).slice(0,4)}`,title={event:e=>`${e.title
 return{R,T,DT,FAQ,V,esc,iso,nice,full,when,slug,eslug,aslugs,place,price,back,num,letters,title}})();
 /* shared:end */
 const {R,T,DT,V,eslug,aslugs,num,back,letters,title}=SH;
-let past=[],gal=null,legal=null;const gal$=()=>gal??=J('gallery.json');
+let past=[],gal=null,legal=null;const gal$=()=>gal??=J('gallery.json').then(g=>{if(!live)g.albums.forEach((a,i)=>a.p.forEach((k,n)=>n&&where.set(k,`ph/${i}-${Math.floor(n/60)}.json`)));return g});
 /* the server's list when it has one, else the saved file. An unknown address on the live server answers 200 with a web page, so look at the type */
 const json=u=>fetch(u).then(r=>{if(!r.ok||!/json/.test(r.headers.get('content-type')||''))throw u;return r.json()}).then(d=>{if(!Array.isArray(d.events))throw u;return d.events});
 const pastP=(live?json('/api/past-events').catch(()=>json('past-events.json')):J('past-events.json').then(d=>d.events)).then(d=>{past=d}).catch(()=>{});
@@ -79,7 +81,7 @@ const P={
   <section class="bandp"><div class="in"><h2>Photos</h2><div class="mas" style="margin-top:32px">${r.p.map(k=>`<button data-lb>${pic('r:',k,`/images/residents/${k}.jpg`,r.n)}</button>`).join('')}</div><div class="more"><a class="btn" href="residents/${nx}/">Next: ${R[nx].n}</a></div></div></section>`,
   ()=>{if(!sets.length&&!BRV.ALL.length)addEventListener('sets',()=>{const b=$('rs');if(b&&at==='resident-'+id){b.innerHTML=setsOf(BRV.ALL.filter(v=>BRV.name(v.title).toLowerCase().includes(id)));wakeSets(b)}},{once:true})},title.resident(r)]},
  async gallery(){const g=await gal$();return[...T.gallery,V.albums(g.albums,a=>gpic(a.p[0])),,DT.gallery]},
- async album(id){const g=await gal$(),sl=aslugs(g.albums),i=/^\d+$/.test(id)&&g.albums[id]?+id:sl.indexOf(id),a=g.albums[i];if(!a)return P.nf();const show=live?a.p:a.p.filter(k=>g.sample.includes(k)),vd=a.vd||[];cur={a:show,n:0};return[a.t,`${num(a.p.length)} photos${live?'':`. This preview holds ${show.length}`}`,`<section class="bandp"><div class="in">${back('gallery/','all albums')}<div class="mas" id="mas"></div><div class="more"><button class="btn" id="mm">Show more</button></div>${live&&vd.length?`<h2 style="margin:clamp(56px,7vw,110px) 0 28px">Videos</h2><div class="mas">${vd.map(v=>`<button data-gv="${esc(v)}" aria-label="Play video">${pic('g:','d:'+v,BRM.photo('d:'+v,640))}</button>`).join('')}</div>`:''}</div></section>`,n=>{$('mm').onclick=moreP;do moreP();while(cur.n<n&&cur.n<cur.a.length)},title.album(a),sl[i]]},
+ async album(id){const g=await gal$(),sl=aslugs(g.albums),i=/^\d+$/.test(id)&&g.albums[id]?+id:sl.indexOf(id),a=g.albums[i];if(!a)return P.nf();const vd=a.vd||[];cur={a:a.p,r:a.r||[],n:0};return[a.t,`${num(a.p.length)} photos`,`<section class="bandp"><div class="in">${back('gallery/','all albums')}<div class="mas" id="mas"></div><div class="more"><button class="btn" id="mm">Show more photos</button></div>${live&&vd.length?`<h2 style="margin:clamp(56px,7vw,110px) 0 28px">Videos</h2><div class="mas">${vd.map(v=>`<button data-gv="${esc(v)}" aria-label="Play video">${pic('g:','d:'+v,BRM.photo('d:'+v,640))}</button>`).join('')}</div>`:''}</div></section>`,n=>{$('mm').onclick=moreP;do moreP();while(cur.n<n&&cur.n<cur.a.length);moreIO.disconnect();moreIO.observe($('mm'))},title.album(a),sl[i]]},
  academy:()=>[...T.academy,V.academy(),()=>{$('af').onsubmit=async e=>{e.preventDefault();const m=$('am');if(!live){m.textContent='This is a preview, so nothing was sent. On blackroomus.com this goes to the course checkout.';return}m.textContent='One moment…';try{const d=await J('/api/course-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('a-name').value,email:$('a-email').value,phone:$('a-phone').value,course:'basic'})});location.href=d.url}catch{m.textContent='That did not go through. Please try again, or write to info@blackroom.miami.'}}},DT.academy],
  about:()=>[...T.about,V.about()],
  faq:()=>[...T.faq,V.faq()],
@@ -94,7 +96,8 @@ const playId=(id,t)=>{const v=BRV.ALL.find(v=>v.id===id)||(/^[\w-]{11}$/.test(id
 
 /* every set */
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/ł/g,'l').replace(/đ/g,'d');
-let nV=16;const grid=()=>{const q=plain($('vq').value.trim()),L=BRV.ALL.filter(v=>!q||plain(v.title+' '+BRV.place(v)+(/bs ?as|argentin|buenos/i.test(v.title+BRV.place(v))?' Buenos Aires Argentina':'')).includes(q));$('vg').innerHTML=L.slice(0,nV).map(setCard).join('')||'<li>No set matches that. Try another name.</li>';$('vmore').hidden=L.length<=nV;wakeSets($('vg'))};
+const ES={usa:'Estados Unidos',spain:'España'};
+let nV=16;const grid=()=>{const q=plain($('vq').value.trim()),L=BRV.ALL.filter(v=>!q||plain(v.title+' '+BRV.place(v)+' '+(BRV.CN[BRV.country(v)]||'')+' '+(ES[BRV.country(v)]||'')).includes(q));$('vg').innerHTML=L.slice(0,nV).map(setCard).join('')||'<li>No set matches that. Try another name.</li>';$('vmore').hidden=L.length<=nV;wakeSets($('vg'))};
 $('vq').oninput=()=>{nV=16;grid()};$('vmore').onclick=()=>{nV+=16;grid()};addEventListener('sets',grid);if(BRV.ALL.length)grid();
 
 /* calendar and past nights */
@@ -109,9 +112,19 @@ const nights=()=>{$('pn').innerHTML=all().filter(e=>iso(e)<today()).map(evCard).
 
 /* photo viewer */
 pg.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(b)open('Video',`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(b.dataset.gv)}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`)});
-let cur=null,lbL=[],lbI=0;const moreP=()=>{const L=cur.a.slice(cur.n,cur.n+40);$('mas').insertAdjacentHTML('beforeend',L.map(k=>`<button data-lb aria-label="Open photo">${gpic(k)}</button>`).join(''));cur.n+=40;$('mm').hidden=cur.n>=cur.a.length;wake($('mas'))};
-const lbs=i=>{lbI=(i+lbL.length)%lbL.length;const im=lbL[lbI];let k=im.dataset.v,big=live&&im.dataset.k==='g:'?BRM.photo(k,1600):'';$('li').src=im.src;if(big){const f=new Image(),n=lbI;f.onload=()=>{if(n===lbI)$('li').src=big};let t=0;f.onerror=()=>{const x=t++<4&&BRM.fallback?.(k,1600,f.src);if(x&&x!==f.src){big=x;f.src=x}};f.src=big}$('lc').textContent=`${lbI+1} of ${lbL.length}`};
-pg.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;lbL=[...pg.querySelectorAll('[data-lb] img')].filter(i=>i.src);lbs(lbL.indexOf(b.firstChild));$('lb').showModal()});
+let cur=null,lbL=[],lbI=0;
+/* rows of photos at their real shape: --r is width over height, so nothing jumps while they load */
+const moreP=()=>{const i=cur.n,L=cur.a.slice(i,i+40);$('mas').insertAdjacentHTML('beforeend',L.map((k,n)=>`<button data-lb="${i+n}" style="--r:${(cur.r[i+n]||150)/100}" aria-label="Open photo">${gpic(k)}</button>`).join(''));cur.n+=40;$('mm').hidden=cur.n>=cur.a.length;wake($('mas'))};
+/* the next photos arrive before the reader gets to the end; the button stays for keyboards */
+const moreIO=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting||!cur||$('mm')?.hidden)return;moreP();moreIO.unobserve($('mm'));moreIO.observe($('mm'))},{rootMargin:'1400px'});
+/* the viewer goes through the whole album, not only the photos already on the page. An entry is [kind,key,small picture] */
+const lbs=async i=>{lbI=(i+lbL.length)%lbL.length;const n=lbI,[kind,k,small]=lbL[n],here=()=>n===lbI&&$('lb').open,g=kind==='g:';$('lc').textContent=`${num(n+1)} of ${num(lbL.length)}`;
+ const u=small||await src(kind,k,BRM.photo(k,800)).catch(()=>'');if(!here())return;$('li').src=u;
+ if(live&&g){let big=BRM.photo(k,1600),t=0;const f=new Image();f.onload=()=>{if(here())$('li').src=big};f.onerror=()=>{const x=t++<4&&BRM.fallback?.(k,1600,f.src);if(x&&x!==f.src){big=x;f.src=x}};f.src=big;
+  const nx=lbL[(n+1)%lbL.length];setTimeout(()=>{if(here())new Image().src=BRM.photo(nx[1],1600)},500)}};
+pg.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;const im=b.firstChild;$('li').removeAttribute('src');$('lb').showModal();
+ if(b.closest('#mas')){lbL=cur.a.map(k=>['g:',k]);lbL[+b.dataset.lb][2]=im.src;lbs(+b.dataset.lb)}
+ else{const I=[...b.parentNode.querySelectorAll('[data-lb] img')].filter(i=>i.src);lbL=I.map(i=>[i.dataset.k,i.dataset.v,i.src]);lbs(I.indexOf(im))}});
 $('lp').onclick=()=>lbs(lbI-1);$('ln').onclick=()=>lbs(lbI+1);$('lb').onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k)lbs(lbI+k)};
 
 /* ---- shop and cart ---- */

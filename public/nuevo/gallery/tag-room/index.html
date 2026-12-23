@@ -55,7 +55,7 @@
   <div id="evs"></div>
 </section>
 
-<section id="sets" data-p="home videos" aria-label="Videos" hidden>
+<section id="sets" data-p="home" aria-label="Videos" hidden>
   <div class="in">
     <div class="show">
       <div><div id="jump" role="group" aria-label="Video type"><button aria-pressed="true" data-g="popular">Most watched</button><button aria-pressed="false" data-g="radio">Radio</button><button aria-pressed="false" data-g="live">Live events</button></div>
@@ -94,6 +94,8 @@
     <div class="world" id="world"><canvas id="globe" role="img" aria-label="Globe linking Miami, New York, Los Angeles, Mexico City, Madrid, Caracas, Medellín, Bogotá, Lima, La Paz, Santiago and Buenos Aires"></canvas></div></div>
 </section>
 
+<section id="worldv" data-p="videos" aria-label="Videos by country" hidden><div class="mapw"><div id="mapc"></div><div class="mapt" aria-live="polite"><h2 id="mapn">Pick a country</h2><p id="mapt">Every set, by the country it was played in.</p><p id="mapw"></p></div></div><ul id="mapl"></ul></section>
+<div id="rows" data-p="videos" hidden></div>
 <section id="allsets" data-p="videos" class="bandp" hidden><div class="in"><div class="hd"><h2>Every set</h2><label style="flex:0 1 340px"><span style="display:block;margin-bottom:6px;font-weight:600">Find a DJ or city</span><input class="fld" id="vq" type="search" autocomplete="off"></label></div><ul class="grid" id="vg" style="--ar:16/9"></ul><div class="more"><button class="btn" id="vmore">Show more</button></div></div></section>
 <section id="calendar-s" data-p="events" class="bandp" hidden><div class="in"><div class="hd"><h2>Calendar</h2><div class="mon"><button id="cp" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><b id="cm"></b><button id="cx" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button></div></div><div class="cal" id="cal"></div></div></section>
 <section id="past" data-p="events" class="bandp" hidden><div class="in"><h2>Past nights</h2><ul class="grid" id="pn"></ul></div></section>
@@ -103,7 +105,8 @@
 <dialog class="sheet" id="sheet"><header><b class="big" id="st"></b><button class="x">Close</button></header><div id="sb" style="display:contents"></div></dialog>
 <dialog class="sheet" id="cart"><header><b class="big">Your cart</b><button class="x">Close</button></header><div class="bd" id="cl"></div><div class="tot"><span>Subtotal</span><span id="ct"></span></div><footer><button class="btn" id="co">Check out</button><p id="cmsg" role="status" style="margin-top:12px"></p></footer></dialog>
 <dialog class="lb" id="lb" aria-label="Photo"><img id="li" alt=""><div><span id="lc"></span><button id="lp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><button id="ln" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button><button class="x">Close</button></div></dialog>
-<aside id="tv" hidden aria-label="Video player"><div id="fr"></div><div id="ctl"><button id="tp" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4v18H4zM21 3v18L9 12z"/></svg></button><button id="tb" aria-label="Back to videos"><span id="tn"></span></button><button id="tq" aria-label="Next set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h4v18h-4zM3 3v18l12-9z"/></svg></button><button id="tx" aria-label="Close player">Close</button></div></aside>
+<div id="shade" hidden></div>
+<aside id="tv" hidden aria-label="Video player"><div id="fr"></div><div id="ctl"><button id="tp" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4v18H4zM21 3v18L9 12z"/></svg></button><button id="tb" aria-label="Back to videos"><span id="tn"></span></button><button id="tq" aria-label="Next set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h4v18h-4zM3 3v18l12-9z"/></svg></button><button id="tm" hidden>Minimize</button><button id="tx" aria-label="Close player">Close</button></div></aside>
 <footer>
   <div class="in">
     <div class="sub"><h2>Hear it first</h2>
@@ -137,6 +140,7 @@ let was=t0;document.addEventListener('visibilitychange',()=>{if(document.hidden)
 <script src="scenes.js"></script>
 <script src="events.js"></script>
 <script src="videos.js"></script>
+<script src="map.js"></script>
 <script src="media.js"></script>
 <script src="extras.js"></script>
 <script src="pages.js"></script>
