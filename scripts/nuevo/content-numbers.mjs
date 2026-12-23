@@ -1,4 +1,4 @@
-// Counts cities, countries and artists from public material and writes public/nuevo/content/numbers.json (a proposal, not used by the page).
+// Counts cities, countries and artists from public material and writes scripts/nuevo/numbers.json (a proposal, not used by the page).
 // Run: node scripts/nuevo/content-numbers.mjs   (--names prints the artist list and near-duplicates)
 import {writeFileSync} from 'node:fs';import {brx,here,json,site} from './content-lib.mjs';
 const X=brx(),T=json(here('content-titles.json')),ev=json(site('past-events.json')).events;
