@@ -48,9 +48,9 @@ export const normalise = e => {
 export const byDate = L => L.sort((a, b) => b.date.localeCompare(a.date));
 
 const cut = (s, n = 158) => { s = String(s || '').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '') + '…'; };
-const home = 'Black Room is an independent underground techno community in Miami: live events, Black Room Radio, resident DJs and merch since 2022.';
+const home = 'Black Room is an independent underground techno community in Miami: live events, Black Room Radio, resident DJs and merch since 2023.';
 const share = SITE + '/images/black-room-share.jpg';
-const org = { '@type': 'Organization', '@id': FINAL + '#organization', name: 'Black Room', url: FINAL, logo: SITE + BASE + 'logo.png', email: 'info@blackroom.miami', foundingDate: '2022',
+const org = { '@type': 'Organization', '@id': FINAL + '#organization', name: 'Black Room', url: FINAL, logo: SITE + BASE + 'logo.png', email: 'info@blackroom.miami', foundingDate: '2023',
   sameAs: ['https://instagram.com/blackroom.us', 'https://soundcloud.com/the-black-room-764777553', 'https://tiktok.com/@blackroom.us', 'https://www.youtube.com/@blackroom_us'] };
 const addr = a => { const m = /^(.+), ([^,]+), ([A-Z]{2}) (\d{5}), USA$/.exec(a || ''); return m ? { '@type': 'PostalAddress', streetAddress: m[1], addressLocality: m[2], addressRegion: m[3], postalCode: m[4], addressCountry: 'US' } : a || undefined; };
 /* only what Kong tells us: no invented end time, line-up or stock */

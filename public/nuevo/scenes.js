@@ -208,7 +208,7 @@ const S=add(box,c,{lazy:true,draw,build,plain,busy:()=>next||Math.abs(goal-rot)>
 /* ---------- globe ---------- */
 {
 const c=$('globe'),box=$('world');
-const C={LA:['Los Angeles',34.05,-118.24,-1],MI:['Miami',25.76,-80.19,1],MD:['Madrid',40.42,-3.7,1],CA:['Caracas',10.48,-66.9,1],ME:['Medellín',6.24,-75.58,-1],BO:['Bogotá',4.71,-74.07,1],LI:['Lima',-12.05,-77.04,-1],LP:['La Paz',-16.49,-68.12,1],SA:['Santiago',-33.45,-70.67,-1],BA:['Buenos Aires',-34.6,-58.38,1]};
+const C={LA:['Los Angeles',34.05,-118.24,-1],MI:['Miami',25.76,-80.19,1],NY:['New York',40.71,-74,1],MX:['Mexico City',19.43,-99.13,-1],MD:['Madrid',40.42,-3.7,1],CA:['Caracas',10.48,-66.9,1],ME:['Medellín',6.24,-75.58,-1],BO:['Bogotá',4.71,-74.07,1],LI:['Lima',-12.05,-77.04,-1],LP:['La Paz',-16.49,-68.12,1],SA:['Santiago',-33.45,-70.67,-1],BA:['Buenos Aires',-34.6,-58.38,1]};
 let g,sc,cam,pm,am,v,lab=[];
 const build=async s=>{sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(28,1,.1,20);cam.position.z=4.7;s.r.setClearColor(0,0);v=new THREE.Vector3();
 g=new THREE.Group();sc.add(g);const V=(la,lo,R=1)=>{const a=la*Math.PI/180,b=lo*Math.PI/180;return new THREE.Vector3(R*Math.cos(a)*Math.sin(b),R*Math.sin(a),R*Math.cos(a)*Math.cos(b))};
@@ -218,7 +218,7 @@ await nap();const im=new Image();im.src=base+'land.png';await im.decode();{const
  for(let la=-58;la<80;la+=1.25){const R=Math.PI/180,n=Math.round(288*Math.cos(la*R)),y=Math.sin(la*R),q=Math.cos(la*R),line=Math.floor((90-la)*2)*720;for(let i=0;i<n;i++){const lo=i/n*360-180;if(d[(line+Math.floor((lo+180)*2)%720)*4]>120)P.push(q*Math.sin(lo*R),y,q*Math.cos(lo*R))}}
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.add(new THREE.Points(G,pm))}await nap();
 am=new THREE.ShaderMaterial({transparent:true,uniforms:{t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float t;varying vec2 u;void main(){float k=fract(u.x-t*.35);gl_FragColor=vec4(mix(vec3(.86,.13,.08),vec3(1.,.82,.62),smoothstep(.86,1.,k)),1.);}'});
-const arcs=[];for(const s of['LA-MI','MI-MD','CA-MD','MI-CA','MI-ME','CA-BO','ME-BO','ME-LI','BO-LP','LI-LP','LI-SA','LP-BA','LP-SA','SA-BA']){const[a,b]=s.split('-').map(k=>V(C[k][1],C[k][2])),L=a.angleTo(b),P=[];for(let i=0;i<=24;i++){const k=i/24;P.push(a.clone().lerp(b,k).normalize().multiplyScalar(1.004+L*.24*4*k*(1-k)))}arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),40,.0055,6))}
+const arcs=[];for(const s of['LA-MI','NY-MI','LA-MX','MX-MI','NY-MD','CA-MD','MI-CA','MI-ME','CA-BO','ME-BO','ME-LI','BO-LP','LI-LP','LI-SA','LP-BA','LP-SA','SA-BA']){const[a,b]=s.split('-').map(k=>V(C[k][1],C[k][2])),L=a.angleTo(b),P=[];for(let i=0;i<=24;i++){const k=i/24;P.push(a.clone().lerp(b,k).normalize().multiplyScalar(1.004+L*.24*4*k*(1-k)))}arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),40,.0055,6))}
 g.add(new THREE.Mesh(weld(arcs),am));await nap();
 const pins=[];lab=Object.values(C).map(k=>{const p=V(k[1],k[2],1.006),b=k[0]==='Miami'?1.8:1;pins.push(new THREE.SphereGeometry(.017*b,12,10).translate(p.x,p.y,p.z));const s=el('span','',box);s.textContent=k[0];if(b>1)s.style.cssText='font-size:19px;font-weight:800';return{p,s,d:k[3]}});
 g.add(new THREE.Mesh(weld(pins),new THREE.MeshBasicMaterial({color:0xfff1e2})))};
