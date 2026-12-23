@@ -25,6 +25,7 @@
 <link rel="preload" href="blackroom-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>#eq{font-size:min(10.00vw,20vh)}@media(min-width:1000px){#eq{font-size:min(7.50vw,26vh)}}</style>
+<link rel="stylesheet" href="perf.css">
 </head>
 <body class="inner">
 
@@ -68,10 +69,10 @@
 <section id="residents" data-p="home residents" hidden>
   <div class="in hd"><h2 class="dup" hidden>Residents</h2><p class="dup" hidden>The DJs who carry the Black Room sound across radio sessions, our own nights and guest dates.</p></div>
   <div class="res">
-    <a style="--op:55% 40%" href="residents/zamurai/"><img src="zamurai.jpg" alt="Zamurai behind the decks in red light"><div><b class="big">Zamurai</b><span>Argentina. Hypnotic, trance-leaning techno</span></div></a>
-    <a href="residents/proletar/"><img src="proletar.jpg" alt="Proletar playing, in black and white"><div><b class="big">Proletar</b><span>Born in Romania, based in Miami</span></div></a>
-    <a href="residents/dadrev/"><img src="dadrev.jpg" alt="Dadrev mixing under orange light"><div><b class="big">Dadrev</b><span>Bogotá. Producing for over 8 years</span></div></a>
-    <a style="--op:42% 60%" href="residents/domnrob/"><img src="domnrob.jpg" alt="Domnrob facing a packed room"><div><b class="big">Domnrob</b><span>Venezuelan duo, founders of Black Room</span></div></a>
+    <a style="--op:55% 40%" href="residents/zamurai/"><img loading="lazy" src="zamurai.jpg" alt="Zamurai behind the decks in red light"><div><b class="big">Zamurai</b><span>Argentina. Hypnotic, trance-leaning techno</span></div></a>
+    <a href="residents/proletar/"><img loading="lazy" src="proletar.jpg" alt="Proletar playing, in black and white"><div><b class="big">Proletar</b><span>Born in Romania, based in Miami</span></div></a>
+    <a href="residents/dadrev/"><img loading="lazy" src="dadrev.jpg" alt="Dadrev mixing under orange light"><div><b class="big">Dadrev</b><span>Bogotá. Producing for over 8 years</span></div></a>
+    <a style="--op:42% 60%" href="residents/domnrob/"><img loading="lazy" src="domnrob.jpg" alt="Domnrob facing a packed room"><div><b class="big">Domnrob</b><span>Venezuelan duo, founders of Black Room</span></div></a>
   </div>
 </section>
 
@@ -130,10 +131,9 @@ const bar=()=>$('top').classList.toggle('on',scrollY>innerHeight*2.1||$('nav').c
 <script>
 /* Browser tab: the icon walks down the corridor, and the title calls you back when you leave */
 {const l=document.querySelector('link[rel=icon]'),c=document.createElement('canvas'),x=c.getContext('2d'),t0=document.title;c.width=c.height=32;let k=0;
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden)return;k=(k+.125)%1;x.fillStyle='#030303';x.fillRect(0,0,32,32);x.fillStyle='#ff2414';x.fillRect(13,14,6,4);for(let i=0;i<4;i++){const d=Math.pow(1.75,i+k)*4.2,h=d*.74;x.globalAlpha=Math.min(1,.35+i*.22);x.strokeStyle=i<1?'#ff2414':'#fff';x.lineWidth=1+i*.7;x.strokeRect(16-d/2,16-h/2,d,h)}x.globalAlpha=1;l.href=c.toDataURL()},160);
+if(!matchMedia('(prefers-reduced-motion:reduce),(pointer:coarse)').matches)setInterval(()=>{if(document.hidden)return;k=(k+.125)%1;x.fillStyle='#030303';x.fillRect(0,0,32,32);x.fillStyle='#ff2414';x.fillRect(13,14,6,4);for(let i=0;i<4;i++){const d=Math.pow(1.75,i+k)*4.2,h=d*.74;x.globalAlpha=Math.min(1,.35+i*.22);x.strokeStyle=i<1?'#ff2414':'#fff';x.lineWidth=1+i*.7;x.strokeRect(16-d/2,16-h/2,d,h)}x.globalAlpha=1;l.href=c.toDataURL()},160);
 let was=t0;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=document.title;document.title='The room is still open'}else document.title=was})}
 </script>
-<script src="three.min.js"></script>
 <script src="scenes.js"></script>
 <script src="events.js"></script>
 <script src="videos.js"></script>
