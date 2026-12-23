@@ -21,7 +21,7 @@ const A=new Map(),none=[];for(const v of T){const n=who(v.title);if(!n){none.pus
 const L=[...A.values()].sort((a,b)=>a.name.localeCompare(b.name));
 if(process.argv.includes('--names')){console.log(L.map(a=>a.name).join('; '));const K=[...A.keys()],d=(a,b)=>{const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=0;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]!==b[j-1]));return m[a.length][b.length]};K.forEach((a,i)=>K.slice(i+1).forEach(b=>{if(a.length>3&&b.length>3&&(d(a,b)<3||a.includes(b)||b.includes(a)))console.log('close:',a,b)}));console.log('no artist:',[...new Set(none)])}
 const nC=new Set([...proven,mx].map(r=>r.country)).size;
-writeFileSync(site('content/numbers.json'),JSON.stringify({about:'Proposal for Robert. Not shown on the site. Made by scripts/nuevo/content-numbers.mjs from public video titles and the past events list.',checked:today,
+writeFileSync(new URL('./numbers.json',import.meta.url),JSON.stringify({about:'Proposal for Robert. Not shown on the site. Made by scripts/nuevo/content-numbers.mjs from public video titles and the past events list.',checked:today,
  siteClaimsToday:{artists:'200+',countries:7,cities:10},
  proposed:{artists:`${Math.floor(L.length/10)*10}+`,countries:nC,cities:proven.length,citiesIfMexicoCityIsConfirmed:proven.length+1},
  artistsCounted:L.length,artistsNote:'Distinct names with a published set. Event line-ups without a video are not included, so this is a minimum.',
