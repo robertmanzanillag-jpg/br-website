@@ -3,7 +3,7 @@
    The three lists fill themselves from the channel through endpoints the site already has:
    YouTube keeps automatic playlists for every channel, UULP… = most watched, UULF… = newest full videos. */
 {
-const live=true,$=i=>document.getElementById(i),CH='i__qHBfHLlYg0fu86BUA8g',RAVES='PL_Gtss169iDFFD0twK-e_HVvzFFaMnZPX',MAX=20;
+const live=window.BR_LIVE!==false,$=i=>document.getElementById(i),CH='i__qHBfHLlYg0fu86BUA8g',RAVES='PL_Gtss169iDFFD0twK-e_HVvzFFaMnZPX',MAX=20;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value},calm=matchMedia('(prefers-reduced-motion:reduce)');
 const list=async p=>{const d=await(await fetch(`/api/youtube/playlistItems?playlistId=${p}&maxResults=50`)).json();return(d.items||[]).map(({snippet:s})=>({id:s.resourceId.videoId,title:s.title,thumb:(s.thumbnails?.maxres||s.thumbnails?.high||s.thumbnails?.medium)?.url}))};
 const isRadio=v=>/radio/i.test(v.title),name=t=>dec(t).split(/\s+-\s+|\s*\|\s*|\s+BLACK ROOM RADIO/i)[0].trim();

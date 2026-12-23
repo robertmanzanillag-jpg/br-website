@@ -2,7 +2,7 @@
    This reads /api/kong-events (the feed the site already has), so an event published on Kong
    shows up here with the same 3D treatment and no hand editing. */
 {
-const live=true,FEED=live?'/api/kong-events':'kong-snapshot.json',EVERY=5*60e3;
+const live=window.BR_LIVE!==false,FEED=live?'/api/kong-events':'kong-snapshot.json',EVERY=5*60e3;
 const box=document.getElementById('evs'),pv=document.getElementById('pv0'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),url=u=>/^https:\/\//.test(u||'')?u:'https://kongnightlife.com';
 const pic=u=>/^https:\/\//.test(u||'')||(!live&&/^[\w-]+\.jpg$/.test(u||''))?u:'';

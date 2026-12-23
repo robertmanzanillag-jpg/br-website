@@ -1,7 +1,7 @@
 /* Pages, cart, tickets and photo viewer. Everything opens inside the site: one document, one tab, and a set keeps playing
    while you move around. Each page is a #name, so back, forward and shared links work. */
 {
-const $=i=>document.getElementById(i),live=true,{esc,iso,nice,left,today}=BRE,calm=matchMedia('(prefers-reduced-motion:reduce)');
+const $=i=>document.getElementById(i),live=window.BR_LIVE!==false,{esc,iso,nice,left,today}=BRE,calm=matchMedia('(prefers-reduced-motion:reduce)');
 const J=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw r.status;return r.json()}),main=document.querySelector('main'),pg=$('pg');
 const arrow=(l,d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${d}"/></svg>`;
 /* pictures: the site's own files when live, a saved sample in this preview */
