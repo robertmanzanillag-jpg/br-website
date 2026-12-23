@@ -280,7 +280,7 @@ footer{background:var(--red);padding-block:clamp(48px,7vw,96px) 28px}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,100px);align-items:start}
 .prose p{max-width:62ch}.prose p+p{margin-top:18px}.prose h2,.prose h3{margin:40px 0 14px}.prose h3{font-size:22px;font-weight:700}.prose li{max-width:60ch;margin:8px 0}.prose ul{padding-left:20px;list-style:disc}.prose .lead{font-size:clamp(21px,1.9vw,27px);line-height:1.4}
 .mas{columns:4 240px;column-gap:10px}.mas button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:#171110;cursor:zoom-in;break-inside:avoid}.mas img{width:100%;height:auto;transition:opacity .2s}.mas button:hover img{opacity:.75}
-.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:28px}.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;display:block}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:28px}.clips video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;display:block}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding-block:22px;border-top:2px solid #3a302d;align-items:baseline}.steps b{font-size:clamp(34px,4vw,60px)}
 form.f{display:grid;gap:14px}form.f label{display:grid;gap:6px;font-weight:600}
@@ -301,7 +301,7 @@ dialog{color:var(--ink);border:0;padding:0;max-width:none;max-height:none}dialog
 .sheet[open]{display:flex;flex-direction:column;animation:slide .35s cubic-bezier(.2,.8,.2,1)}@keyframes slide{from{transform:translateX(60px);opacity:0}}
 .sheet header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px}.sheet header b{font-size:30px}.sheet .x{min-height:44px;padding:0 6px;background:none;border:0;color:inherit;font:600 16px "Familjen Grotesk",Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .sheet .bd{flex:1;overflow:auto;padding:8px 24px 28px}.sheet iframe{flex:1;width:100%;border:0;background:#000}.sheet .bd p+p{margin-top:14px}.sheet .btn{margin-top:22px}
-.ci{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:14px;border-top:1.5px solid #3a302d}.ci img{aspect-ratio:1;object-fit:cover}.ci b{display:block;line-height:1.2}.ci span{color:var(--mute)}
+.ci{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:14px;border-top:1.5px solid #3a302d}.ci img{aspect-ratio:1;object-fit:cover}.ci b{display:block;line-height:1.2}.ci span{color:var(--mute)}.qy{display:flex;gap:6px;margin-top:8px}.qy button{width:44px;height:44px;border:1.5px solid #5a4b46;background:none;color:inherit;font:700 20px/1 inherit;font-family:inherit;cursor:pointer}.qy button:disabled{opacity:.35;cursor:default}
 .tot{display:flex;justify-content:space-between;padding:18px 24px;font-size:22px;font-weight:700;border-top:2px solid var(--ink)}.sheet footer{background:none;padding:0 24px 24px}.sheet footer .btn{width:100%;margin:0}
 .lb{margin:0;width:100vw;height:100vh;height:100dvh;background:#030303f5}.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.lb img{width:100%;height:100%;object-fit:contain;min-height:0}.lb div{display:flex;align-items:center;gap:8px;padding:14px var(--g)}.lb span{flex:1}.lb .x{width:auto}
 </style>
@@ -326,7 +326,8 @@ dialog{color:var(--ink);border:0;padding:0;max-width:none;max-height:none}dialog
 <script>
 {
 const $=i=>document.getElementById(i);
-$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1)};
+$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1);if(o)$('nav').querySelector('a').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false);$('mb').focus();bar()}});
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false)};
 const bar=()=>$('top').classList.toggle('on',scrollY>innerHeight*2.1||$('nav').classList.contains('open'));addEventListener('scroll',bar,{passive:true});bar();
 

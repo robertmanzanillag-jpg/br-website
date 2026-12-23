@@ -50,7 +50,7 @@ new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;pose()},{rootMarg
 let data=null,mode='now';
 const pick=()=>{const now=(data.events||[]).filter(e=>!iso(e)||iso(e)>=today()).sort((a,b)=>iso(a).localeCompare(iso(b)));show(mode==='none'?[]:mode==='many'?[...now,...(data.pastSamples||[])]:now)};
 const B=window.BRE={now:[],past:[],today,iso,nice,left,esc,live};
-const load=async()=>{try{const r=await fetch(FEED+(live?'?_='+Date.now():''),{cache:'no-store'});if(!r.ok)throw r.status;const d=await r.json();if(!d.success)throw 'feed';data=d;B.now=(d.events||[]).filter(e=>!iso(e)||iso(e)>=today());pick();dispatchEvent(new Event('kong'))}catch(e){console.warn('Kong feed',e);if(!data)await spare()}};
+const load=async()=>{try{const r=await fetch(FEED+(live?'?_='+Date.now():''),{cache:'no-store'});if(!r.ok)throw r.status;const d=await r.json();if(!d.success)throw 'feed';for(const e of d.events||[])if(e.time!=null)e.time=String(e.time);data=d;B.now=(d.events||[]).filter(e=>!iso(e)||iso(e)>=today());pick();dispatchEvent(new Event('kong'))}catch(e){console.warn('Kong feed',e);if(!data)await spare()}};
 /* Kong or the feed is down: the server's copy, then the saved file, before saying there is nothing */
 const spare=async()=>{for(const u of live?['/api/past-events','past-events.json']:['past-events.json'])try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(!Array.isArray(d.events))continue;B.now=d.events.filter(e=>iso(e)>=today()).sort((a,b)=>iso(a).localeCompare(iso(b)));show(B.now);dispatchEvent(new Event('kong'));return}catch{}show([])};
 load();if(live){setInterval(load,EVERY);document.addEventListener('visibilitychange',()=>document.hidden||load())}

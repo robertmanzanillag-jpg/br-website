@@ -91,7 +91,7 @@ const stop=()=>{on=null;tv.hidden=true;$('fr').replaceChildren();label();touched
 const step=n=>{if(g!==from&&!docked){}const L=G[from],i=(L.indexOf(on)+n+L.length)%L.length;if(g!==from)tab(from);play(L[i])};
 addEventListener('message',e=>{if(e.origin!==YT||e.source!==frame())return;try{const m=JSON.parse(e.data);if(m.event==='onStateChange'&&m.info===0)step(1)}catch{}});
 $('tx').onclick=stop;$('tp').onclick=()=>step(-1);$('tq').onclick=()=>step(1);$('tb').onclick=()=>{if($('sets').hidden)location.hash='videos';else $('sets').scrollIntoView({behavior:calm.matches?'instant':'smooth'})};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&on)stop()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&!document.querySelector('dialog[open]')&&!document.querySelector('#nav.open'))stop()});
 let pr=0;const f2=()=>{if(!pr&&on)pr=requestAnimationFrame(()=>{pr=0;follow()})};addEventListener('scroll',f2,{passive:true});addEventListener('resize',f2);
 $('vp').onclick=$('wall').onclick=()=>{if(on!==want)play(want)};
 
@@ -101,5 +101,5 @@ window.BRV={ALL,D,play,name,mins,place,ready};
  for(const k in G)G[k]=d[k].slice(0,MAX);Object.assign(D,d.durations);tab(['popular','radio','live'].find(k=>G[k]?.length)||'popular');dispatchEvent(new Event('sets'));
  if(live){const ids=ALL.map(v=>v.id);for(let i=0;i<ids.length;i+=45)Object.assign(D,(await(await fetch('/api/youtube/durations?ids='+ids.slice(i,i+45).join(','))).json()).durations);
   document.querySelectorAll('#flow li').forEach(l=>l.querySelector('em').textContent=mins(D[G[g][+l.dataset.i].id]));if(want)$('vm').textContent=meta(want)}
-})().catch(e=>console.warn('Videos',e));
+})().catch(e=>{console.warn('Videos',e);if(!ALL.length){$('vn').textContent='The videos are not loading';$('vm').textContent='Please try again in a few minutes.';$('vp').hidden=true}});
 }

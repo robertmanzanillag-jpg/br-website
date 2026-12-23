@@ -34,7 +34,7 @@ export const startISO = e => {
   }
   return date;
 };
-const https = (u, host = 'https://kongnightlife.com') => { u = String(u || ''); return /^https:\/\//.test(u) ? u : /^\/(?!\/)/.test(u) ? host + u : ''; };
+const https = (u, host = 'https://kongnightlife.com') => { u = String(u || '').replace(/^https:\/\/kong--app\.replit\.app\//, host + '/'); return /^https:\/\//.test(u) ? u : /^\/(?!\/)/.test(u) ? host + u : ''; };
 /* Kong organizer event -> the shape of past-events.json. null when it should not be shown */
 export const normalise = e => {
   if (!e || !/^[\w-]{8,64}$/.test(e.id || '') || !e.title) return null;

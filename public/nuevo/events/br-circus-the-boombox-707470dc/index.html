@@ -13,7 +13,7 @@
 <meta property="og:title" content="BR CIRCUS @ THE BOOMBOX, Apr 24, 2026">
 <meta property="og:description" content="Fri, Apr 24, 2026, 8 PM at The Boombox Miami. BR CIRCUS @ THE BOOMBOX FRIDAY, APRIL 24 - @theboomboxmiami DOORS 8PM 2 ROOMS, 2 HEADLINERS, AND A BRAND-NEW…">
 <meta property="og:url" content="https://blackroomus.com/nuevo/events/br-circus-the-boombox-707470dc/">
-<meta property="og:image" content="https://kong--app.replit.app/api/objects/public/uploads/1776917365745-814934184.jpg?v=1796409072397">
+<meta property="og:image" content="https://kongnightlife.com/api/objects/public/uploads/1776917365745-814934184.jpg?v=1796409072397">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blackroomus.com/#organization","name":"Black Room","url":"https://blackroomus.com/","logo":"https://blackroomus.com/nuevo/logo.png","email":"info@blackroom.miami","foundingDate":"2022","sameAs":["https://instagram.com/blackroom.us","https://soundcloud.com/the-black-room-764777553","https://tiktok.com/@blackroom.us","https://www.youtube.com/@blackroom_us"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Black Room","item":"https://blackroomus.com/"},{"@type":"ListItem","position":2,"name":"Events","item":"https://blackroomus.com/events/"},{"@type":"ListItem","position":3,"name":"BR CIRCUS @ THE BOOMBOX","item":"https://blackroomus.com/events/br-circus-the-boombox-707470dc/"}]}]}</script>
 <!-- seo:end -->
@@ -97,7 +97,7 @@
 <section id="calendar-s" data-p="events" class="bandp" hidden><div class="in"><div class="hd"><h2>Calendar</h2><div class="mon"><button id="cp" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><b id="cm"></b><button id="cx" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button></div></div><div class="cal" id="cal"></div></div></section>
 <section id="past" data-p="events" class="bandp" hidden><div class="in"><h2>Past nights</h2><ul class="grid" id="pn"></ul></div></section>
 <section id="tees" data-p="shop" class="bandp" hidden><div class="in"><h2>All designs</h2><ul class="grid" id="tg" style="--ar:1/.82"></ul></div></section>
-<div id="pg" data-p="event resident gallery album academy about faq privacy terms cookies"><section class="bandp"><div class="in"><a class="back lnk" href="events/">Back to all events</a><div class="two"><div class="tilt" style="--k:0"><div class="slab"><b></b><i class="sh"></i><i></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(12px)"></i><img src="https://kong--app.replit.app/api/objects/public/uploads/1776917365745-814934184.jpg?v=1796409072397" alt="Flyer for BR CIRCUS @ THE BOOMBOX"><u></u></div></div>
+<div id="pg" data-p="event resident gallery album academy about faq privacy terms cookies"><section class="bandp"><div class="in"><a class="back lnk" href="events/">Back to all events</a><div class="two"><div class="tilt" style="--k:0"><div class="slab"><b></b><i class="sh"></i><i></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(12px)"></i><img src="https://kongnightlife.com/api/objects/public/uploads/1776917365745-814934184.jpg?v=1796409072397" alt="Flyer for BR CIRCUS @ THE BOOMBOX"><u></u></div></div>
   <div class="prose"><dl class="facts"><div><dt>Starts</dt><dd>8 PM</dd></div><div><dt>Venue</dt><dd>The Boombox Miami</dd></div><div><dt>Ages</dt><dd>18+</dd></div></dl><p style="margin-top:18px;color:#d8d0cc">4447 SW 75th Ave, Miami, FL 33155, USA</p>
   <div class="go" style="margin-block:28px"><span>This night has passed.</span></div><p>BR CIRCUS @ THE BOOMBOX 🎪🔥</p><p>FRIDAY, APRIL 24 - @theboomboxmiami</p><p>DOORS 8PM</p><p>2 ROOMS, 2 HEADLINERS, AND A BRAND-NEW EXPERIENCE THAT TURNS THE DANCE FLOOR INTO A FULL-ON SHOW. ARE YOU READY, RAVERS?</p><p>🗓️ April 24, 2026</p><p>📍 The Boombox Miami</p><p>⚠️ Physical ID required | +18</p><p>🚫 No racism, sexism, homophobia, transphobia, or hate of any kind.</p><p>⚠️ All ticket sales are final. No refunds.</p><p>📧 Contact: info@blackroom.live or DM @blackroom.us</p></div></div></div></section></div>
 </main>
@@ -122,7 +122,8 @@
 <script>
 {
 const $=i=>document.getElementById(i);
-$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1)};
+$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1);if(o)$('nav').querySelector('a').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false);$('mb').focus();bar()}});
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false)};
 const bar=()=>$('top').classList.toggle('on',scrollY>innerHeight*2.1||$('nav').classList.contains('open'));addEventListener('scroll',bar,{passive:true});bar();
 

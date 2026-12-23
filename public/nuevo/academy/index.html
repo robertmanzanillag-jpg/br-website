@@ -123,7 +123,8 @@
 <script>
 {
 const $=i=>document.getElementById(i);
-$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1)};
+$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1);if(o)$('nav').querySelector('a').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false);$('mb').focus();bar()}});
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false)};
 const bar=()=>$('top').classList.toggle('on',scrollY>innerHeight*2.1||$('nav').classList.contains('open'));addEventListener('scroll',bar,{passive:true});bar();
 

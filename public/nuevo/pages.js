@@ -7,7 +7,7 @@ const arrow=(l,d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 /* pictures: the site's own files when live, a saved sample in this preview */
 const packed={},pack=f=>packed[f]??=J(f).then(o=>{for(const k in o)o[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]),c=>c.charCodeAt(0))],{type:'image/jpeg'}));return o});
 const src=async(kind,k,url)=>live?url:(await pack(kind==='g:'?'pics-gallery.json':'pics.json'))[kind+k]||'';
-const seen=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const m=e.target,u=await src(m.dataset.k,m.dataset.v,m.dataset.u);if(!u){m.closest('button,li')?.remove();return}if(live&&m.dataset.k==='g:'){const n=[];m.onerror=()=>{const x=n.length<4&&BRM.fallback?.(m.dataset.v,800,m.src);if(x&&!n.includes(x)&&x!==m.src){n.push(x);m.src=x}else{m.onerror=null;m.closest('[data-lb]')?.remove()}}}m.src=u}),{rootMargin:'500px'});
+const seen=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const m=e.target,u=await src(m.dataset.k,m.dataset.v,m.dataset.u);if(!u){m.closest('button,li')?.remove();return}if(live&&m.dataset.k==='g:'){const n=[];m.onerror=()=>{const x=n.length<4&&BRM.fallback?.(m.dataset.v,800,m.src);if(x&&!n.includes(x)&&x!==m.src){n.push(x);m.src=x}else{m.onerror=null;(m.closest('[data-lb]')||m).remove()}}}m.src=u}),{rootMargin:'500px'});
 const pic=(kind,k,url,alt='')=>`<img data-k="${kind}" data-v="${esc(k)}" data-u="${esc(url)}" alt="${esc(alt)}">`;
 const wake=r=>r.querySelectorAll('img[data-k]').forEach(i=>seen.observe(i));
 
@@ -93,7 +93,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(
 const playId=(id,t)=>{const v=BRV.ALL.find(v=>v.id===id)||(/^[\w-]{11}$/.test(id)&&{id,title:t||'Black Room set'});if(v)BRV.play(v)};
 
 /* every set */
-let nV=16;const grid=()=>{const q=$('vq').value.trim().toLowerCase(),L=BRV.ALL.filter(v=>!q||(v.title+' '+BRV.place(v)).toLowerCase().includes(q));$('vg').innerHTML=L.slice(0,nV).map(setCard).join('')||'<li>No set matches that. Try another name.</li>';$('vmore').hidden=L.length<=nV;wakeSets($('vg'))};
+const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/ł/g,'l').replace(/đ/g,'d');
+let nV=16;const grid=()=>{const q=plain($('vq').value.trim()),L=BRV.ALL.filter(v=>!q||plain(v.title+' '+BRV.place(v)+(/bs ?as|argentin|buenos/i.test(v.title+BRV.place(v))?' Buenos Aires Argentina':'')).includes(q));$('vg').innerHTML=L.slice(0,nV).map(setCard).join('')||'<li>No set matches that. Try another name.</li>';$('vmore').hidden=L.length<=nV;wakeSets($('vg'))};
 $('vq').oninput=()=>{nV=16;grid()};$('vmore').onclick=()=>{nV+=16;grid()};addEventListener('sets',grid);if(BRV.ALL.length)grid();
 
 /* calendar and past nights */
@@ -103,7 +104,7 @@ const days=k=>{let X=[];try{X=window.BRX?.radioDays?.()||[]}catch(e){console.war
 const cal=()=>{const L=all();if(cy===undefined){const n=L.filter(e=>iso(e)>=today()).pop(),d=(n?iso(n):today()).split('-');cy=+d[0];cm=d[1]-1}const f=new Date(cy,cm,1),n=new Date(cy,cm+1,0).getDate();$('cm').textContent=f.toLocaleDateString('en-US',{month:'long',year:'numeric'});let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span class="dn">${x}</span>`).join('')+'<span class="no"></span>'.repeat(f.getDay()),any=0;
  for(let i=1;i<=n;i++){const k=`${cy}-${String(cm+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`,E=L.filter(e=>iso(e)===k),D=days(k);any+=E.length+D.length;h+=`<div class="${E.length||D.length?'':'e0'}${k===today()?' tdy':''}">${i}${E.map(e=>`<a href="events/${eslug(e)}/">${esc(e.title)}</a>`).join('')}${D.map(x=>x.id?`<button class="rd" data-set="${esc(x.id)}" data-t="${esc(x.name)}" style="width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:13px;text-align:left;cursor:pointer;text-decoration:underline;overflow-wrap:anywhere">Radio: ${esc(x.name)}</button>`:`<span class="rd">Radio: ${esc(x.name)}</span>`).join('')}</div>`}
  $('cal').innerHTML=h+(any?'':'<p style="grid-column:1/-1;min-height:0">Nothing on the calendar this month.</p>')};
-const mv=n=>{const d=new Date(cy,cm+n,1);cy=d.getFullYear();cm=d.getMonth();cal()};$('cp').onclick=()=>mv(-1);$('cx').onclick=()=>mv(1);
+const mv=n=>{if(cy===undefined)cal();const d=new Date(cy,cm+n,1);cy=d.getFullYear();cm=d.getMonth();cal()};$('cp').onclick=()=>mv(-1);$('cx').onclick=()=>mv(1);
 const nights=()=>{$('pn').innerHTML=all().filter(e=>iso(e)<today()).map(evCard).join('');wake($('pn'));cal()};pastP.then(nights);addEventListener('kong',nights);addEventListener('sets',cal);if(live)J('/api/radio-schedule').then(d=>{radio=d.schedule||[];cal()}).catch(()=>{});
 
 /* photo viewer */
@@ -115,18 +116,21 @@ $('lp').onclick=()=>lbs(lbI-1);$('ln').onclick=()=>lbs(lbI+1);$('lb').onkeydown=
 
 /* ---- shop and cart ---- */
 const S=[['Red Room T-shirt','red','prod_TVEAUv7IdS540l','red-room-front.jpg'],['Electric T-shirt','electric','prod_TVEAbSZr7xnaGk','electric-front.jpg'],['Phoenix T-shirt','phoenix','prod_TVE9grPn2t4oZC','phoenix-front.jpg'],['Time Less T-shirt','timeless','prod_TVE7NMyBFB7RnH','timeless-front.jpg']];
-let tee=0,size='',bag=[];try{bag=JSON.parse(localStorage.getItem('cart')||'[]').filter(x=>x&&x.id&&x.price)}catch{}
+let tee=0,size='',bag=[];try{bag=JSON.parse(localStorage.getItem('cart')||'[]').filter(x=>x&&x.id&&+x.price>0).map(x=>({...x,price:+x.price,qty:Math.min(20,Math.max(1,Math.round(+x.qty)||1))}))}catch{}
 $('tg').innerHTML=S.map((s,i)=>`<li><button class="gc" data-tee="${i}"><span class="im"><img src="${s[1]}-back.jpg" alt=""></span><strong>${s[0]}</strong><small>$55.00</small></button></li>`).join('');
 $('tg').onclick=e=>{const b=e.target.closest('[data-tee]');if(b){$('pick').children[b.dataset.tee].click();$('shop').scrollIntoView({behavior:calm.matches?'instant':'smooth'})}};
 addEventListener('tee',e=>tee=e.detail);
 {const c=document.createElement('div');c.id='sg';$('sizes').after(c);try{window.BRX?.sizeGuide?.(c)}catch(e){console.warn(e)}}
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.textContent;[...$('sizes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('ac').textContent='Add to cart, $55'};
 const keep=()=>{try{localStorage.setItem('cart',JSON.stringify(bag))}catch{}const n=bag.reduce((a,x)=>a+(x.qty||1),0);$('cn').textContent=n;$('cn').hidden=!n;$('ct').textContent='$'+bag.reduce((a,x)=>a+x.price*(x.qty||1),0).toFixed(2);$('co').disabled=!n;$('co').style.opacity=n?1:.4;
- $('cl').innerHTML=bag.map((x,i)=>{const s=S.find(s=>s[2]===x.id);return`<div class="ci"><img src="${s?s[1]+'-back.jpg':'logo.png'}" alt=""><div><b>${esc(x.name)}</b><span>Size ${esc(x.size||'M')}, ${+x.qty||1} × $${(+x.price||0).toFixed(2)}</span></div><button class="x" data-rm="${i}">Remove</button></div>`}).join('')||'<p>Nothing here yet. Pick a T-shirt and a size.</p>'};
-$('cl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){e.stopPropagation();bag.splice(+b.dataset.rm,1);keep()}},true);
+ $('cl').innerHTML=bag.map((x,i)=>{const s=S.find(s=>s[2]===x.id);return`<div class="ci"><img src="${s?s[1]+'-back.jpg':'logo.png'}" alt=""><div><b>${esc(x.name)}</b><span>Size ${esc(x.size||'M')}, ${+x.qty||1} × $${(+x.price||0).toFixed(2)}</span><div class="qy"><button data-q="-1" data-i="${i}" aria-label="One less"${(+x.qty||1)<2?' disabled':''}>−</button><button data-q="1" data-i="${i}" aria-label="One more"${(+x.qty||1)>19?' disabled':''}>+</button></div></div><button class="x" data-rm="${i}">Remove</button></div>`}).join('')||'<p>Nothing here yet. Pick a T-shirt and a size.</p>'};
+$('cl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]'),q=e.target.closest('[data-q]');
+ if(b){e.stopPropagation();const i=+b.dataset.rm;bag.splice(i,1);keep();($('cl').querySelectorAll('[data-rm]')[Math.min(i,bag.length-1)]||$('cart').querySelector('button')).focus()}
+ else if(q){e.stopPropagation();const x=bag[+q.dataset.i];x.qty=Math.min(20,Math.max(1,(x.qty||1)+ +q.dataset.q));keep();const n=$('cl').querySelector(`[data-i="${q.dataset.i}"][data-q="${q.dataset.q}"]`);(n.disabled?$('cl').querySelector(`[data-i="${q.dataset.i}"]:not(:disabled)`):n).focus()}},true);
 $('ac').onclick=()=>{if(!size){$('ac').textContent='Pick a size first';$('sizes').firstElementChild.focus();return}const s=S[tee],o=bag.find(x=>x.id===s[2]&&x.size===size);o?o.qty=(o.qty||1)+1:bag.push({id:s[2],name:s[0].toUpperCase(),price:55,size,qty:1,image:'/images/products/'+s[3]});keep();$('cmsg').textContent='';$('cart').showModal()};
 $('cb').onclick=()=>{$('cmsg').textContent='';$('cart').showModal()};
-$('co').onclick=async()=>{if(!live){$('cmsg').textContent='This is a preview. On blackroomus.com this continues to the secure Stripe payment in the same tab.';return}$('cmsg').textContent='One moment…';try{location.href=(await J('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart:bag.map(({id,name,price,qty,size,image})=>({id,name,price,qty:qty||1,size,image}))})})).url}catch{$('cmsg').textContent='Checkout did not start. Please try again.'}};
+let paying=false;$('co').onclick=async()=>{if(!live){$('cmsg').textContent='This is a preview. On blackroomus.com this continues to the secure Stripe payment in the same tab.';return}if(paying)return;paying=true;$('cmsg').textContent='One moment…';try{location.href=(await J('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart:bag.map(({id,name,price,qty,size,image})=>({id,name,price,qty:qty||1,size,image}))})})).url;setTimeout(()=>paying=false,8000)}catch{paying=false;$('cmsg').textContent='Checkout did not start. Please try again.'}};
+addEventListener('pageshow',()=>{paying=false;$('cmsg').textContent=''});
 keep();
 
 /* ---- router ----
@@ -154,12 +158,15 @@ const real=n=>{if(live&&n.querySelectorAll)for(const a of[...(n.matches('a[href^
 if(live){real(document.body);new MutationObserver(L=>L.forEach(m=>m.addedNodes.forEach(real))).observe(document.body,{childList:true,subtree:true});pastP.then(()=>real(document.body));addEventListener('kong',()=>real(document.body))}
 const heading=(t,l)=>{$('eq').innerHTML=letters(t);$('eq').setAttribute('aria-label',t);$('eq').style.fontSize=t.length>10?`min(${(innerWidth<1000?200:150)/t.length}vw,${innerWidth<1000?20:26}vh)`:'';$('lead').textContent=l;dispatchEvent(new Event('title'))};
 const here=()=>{const h=location.hash.slice(1),r=h&&h!=='sf'&&fromHash(h);return r||(live?fromPath(location):h&&h!=='sf'?null:{k:'home'})};
-const keepAt=()=>{if(!busy)try{history.replaceState({...history.state,y:Math.round(scrollY),n:cur?.n||0},'')}catch{}};
+/* the place is kept as a section and a distance into it, so content that arrives above does not move the reader */
+const parts=()=>[...main.children,document.querySelector('footer')],mark=()=>{const L=parts();for(let i=L.length-1;i>=0;i--){const r=L[i].getBoundingClientRect();if(r.height&&r.top<=80)return[i,Math.round(-r.top)]}return null};
+const keepAt=()=>{if(!busy)try{history.replaceState({...history.state,y:Math.round(scrollY),a:mark(),n:cur?.n||0},'')}catch{}};
 let kt=0;addEventListener('scroll',()=>{clearTimeout(kt);kt=setTimeout(keepAt,200)},{passive:true});addEventListener('pagehide',keepAt);
 /* put the reader back where they were, holding on while late content makes the page grow */
-let letGo=()=>{};const settle=y=>{letGo();scrollTo({top:y,behavior:'instant'});if(!y||Math.abs(scrollY-y)<3){busy=false;return}
- const ro=new ResizeObserver(()=>{scrollTo({top:y,behavior:'instant'});if(Math.abs(scrollY-y)<3)letGo()}),ev=['wheel','touchstart','keydown','pointerdown'];
- const t=setTimeout(()=>letGo(),5000);letGo=()=>{ro.disconnect();clearTimeout(t);ev.forEach(e=>removeEventListener(e,letGo));letGo=()=>{};busy=false};ev.forEach(e=>addEventListener(e,letGo,{passive:true}));ro.observe(document.body)};
+let letGo=()=>{};const settle=(y,a)=>{letGo();const spot=()=>{const e=typeof a==='function'?null:a&&parts()[a[0]];return typeof a==='function'?a():e&&e.offsetHeight?Math.round(e.getBoundingClientRect().top+scrollY+a[1]):y},put=()=>{const t=spot();if(Math.abs(scrollY-t)>1)scrollTo({top:t,behavior:'instant'})};
+ if(!y&&!a){scrollTo({top:0,behavior:'instant'});busy=false;return}put();
+ const ro=new ResizeObserver(put),ev=['wheel','touchstart','keydown','pointerdown'];
+ const t=setTimeout(()=>letGo(),6000);letGo=()=>{ro.disconnect();clearTimeout(t);ev.forEach(e=>removeEventListener(e,letGo));letGo=()=>{};busy=false};ev.forEach(e=>addEventListener(e,letGo,{passive:true}));for(const e of parts())ro.observe(e)};
 const meta=(first,r,t,l)=>{document.title=t;if(!first)document.querySelector('meta[name=description]')?.setAttribute('content',l);const c=document.querySelector('link[rel=canonical]'),u=r&&addr(r);if(c&&u&&live)c.href=c.dataset.root+u.slice(root.pathname.length)};
 const go=async(s={})=>{const me=++run,first=at===null,sf=location.hash==='#sf';busy=true;letGo();clearTimeout(kt);busy=true;
  if(sf&&!first&&(!live||at===(here()&&key(here())))){busy=false;go2sf();return}
@@ -178,8 +185,9 @@ const go=async(s={})=>{const me=++run,first=at===null,sf=location.hash==='#sf';b
  if(live&&q!==lost){const u=addr(q);if(u&&(location.pathname!==u||location.hash&&!sf))try{history.replaceState(history.state,'',u+location.search+(sf?'#sf':''))}catch{}}
  document.querySelectorAll('#nav a').forEach(a=>{const n=route(a.getAttribute('href'));n&&n.k===names[q.k]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(BR)BR.warp=performance.now()/1000;at=key(q);document.body.classList.remove('out');dispatchEvent(new Event('resize'));
- settle(s.y??(q.k==='calendar'?$('calendar-s').offsetTop-60:0));dispatchEvent(new Event('scroll'));
- if(!first)$('eq').focus({preventScroll:true});if(sf)go2sf();
+ const form=()=>{const b=$('sf').getBoundingClientRect();return Math.round(b.top+scrollY-(innerHeight-b.height)/2)},month=()=>Math.round($('calendar-s').getBoundingClientRect().top+scrollY-60);
+ settle(s.y??0,s.y!=null?s.y&&s.a:sf?form:q.k==='calendar'?month:null);dispatchEvent(new Event('scroll'));
+ if(!first)$('eq').focus({preventScroll:true});if(sf)first?$('em')?.focus({preventScroll:true}):go2sf();
  dispatchEvent(new CustomEvent('page',{detail:{route:q.k,id:q.id??null}}));
  /* videos/?v=ID plays that set, shop/?id=PRODUCT turns to that shirt */
  const w=new URLSearchParams(location.search);
