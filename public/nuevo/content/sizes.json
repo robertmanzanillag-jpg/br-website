@@ -1,0 +1,7 @@
+{
+ "about": "Real garment measurements only. While garments is empty, the size guide is not shown anywhere.",
+ "how": "Lay the T-shirt flat. chest: armpit to armpit. length: highest shoulder point to hem. shoulder (optional): seam to seam. sleeve (optional): shoulder seam to cuff. Plain numbers in the unit below, one entry per size. A garment missing chest or length in any size is ignored. products: leave out if the same table is for every T-shirt, or list product ids when cuts differ.",
+ "example": {"name": "T-shirt", "products": ["product id"], "note": "", "sizes": [{"size": "S", "chest": null, "length": null, "shoulder": null, "sleeve": null}]},
+ "unit": "in",
+ "garments": []
+}

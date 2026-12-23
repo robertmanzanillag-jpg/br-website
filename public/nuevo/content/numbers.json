@@ -1,0 +1,679 @@
+{
+ "about": "Proposal for Robert. Not shown on the site. Made by scripts/nuevo/content-numbers.mjs from public video titles and the past events list.",
+ "checked": "2026-12-23",
+ "siteClaimsToday": {
+  "artists": "200+",
+  "countries": 7,
+  "cities": 10
+ },
+ "proposed": {
+  "artists": "280+",
+  "countries": 9,
+  "cities": 10,
+  "citiesIfMexicoCityIsConfirmed": 11
+ },
+ "artistsCounted": 288,
+ "artistsNote": "Distinct names with a published set. Event line-ups without a video are not included, so this is a minimum.",
+ "provenByPublicMaterial": [
+  {
+   "city": "Miami",
+   "country": "United States",
+   "lat": 25.76,
+   "lng": -80.19,
+   "videos": 205,
+   "evidence": [
+    {
+     "id": "896bKBovPxU",
+     "title": "Black Room Radio Miami  -  Fu 3"
+    },
+    {
+     "id": "Ap-zeRIoCdY",
+     "title": "Black Room Radio Miami  -  Fu 3"
+    },
+    {
+     "id": "b8JgOubvPB0",
+     "title": "Black Room Radio Miami  - KARUTH"
+    },
+    {
+     "id": "h10lAR6_OMM",
+     "title": "Black Room Radio Miami X Corruption - DEEP CLEANSING"
+    },
+    {
+     "id": "K0FBLSOU9fg",
+     "title": "Black Room Radio Miami X Corruption - PROLETAR"
+    }
+   ],
+   "events": [
+    "2026-10-02 BLOOD FEAST, Casa Nube Wynwood - Event Space",
+    "2026-09-12 SUBCULTUR, M2 Miami",
+    "2026-08-21 RED ROOM, M2 Miami",
+    "2026-08-15 BLACK ROOM, The Ground Miami",
+    "2026-07-24 RED ROOM, M2 Miami",
+    "2026-07-24 NightFunk, Chalant, GUI2IN & Modapit, Studio 60 Miami",
+    "2026-07-18 ZAPEROCO, M2 Miami",
+    "2026-07-11 VOID, M2 Miami",
+    "2026-06-21 BLACK ROOM & FRIENDS, CASA NUBE WYNWOOD",
+    "2026-06-13 ZAPEROCO, M2 Miami",
+    "2026-06-06 RED ROOM, M2 Miami",
+    "2026-05-29 BLACK ROOM PRESENTS: AISHA🇬🇧, Mode Miami",
+    "2026-05-14 BLACK ROOM x CODE RED PRESENT: STAN CHRIST🇳🇱, M2 Miami",
+    "2026-05-08 NOVEIL, M2 Miami",
+    "2026-05-02 BLACK ROOM PRESENTS: CADZOW🇬🇧, Mode Miami",
+    "2026-04-24 BR CIRCUS @ THE BOOMBOX, The Boombox Miami"
+   ]
+  },
+  {
+   "city": "Los Angeles",
+   "country": "United States",
+   "lat": 34.05,
+   "lng": -118.24,
+   "videos": 6,
+   "evidence": [
+    {
+     "id": "97ITlZe-cKU",
+     "title": "TATTOOPUDGE - DJ Set at The Black Room Radio [Techno Mix] Los Angeles Pop Up 05/03/24"
+    },
+    {
+     "id": "eq1TEJPI24Q",
+     "title": "JULIAKOVA - DJ Set at The Black Room Radio [Hypnotic Techno Mix] Los Angeles Pop Up 05/03/24"
+    },
+    {
+     "id": "f8GkpPINE_8",
+     "title": "ELISE EMBER - DJ Set at The Black Room Radio [Techno Mix] Los Angeles Pop Up 05/03/24"
+    },
+    {
+     "id": "jAW9pqgXz3Y",
+     "title": "CYBERIA LAIN - DJ Set at The Black Room Radio [Hard Techno Mix] Los Angeles Pop Up 05/03/24"
+    },
+    {
+     "id": "ttrPT1BEmu8",
+     "title": "NOVA - DJ Set at The Black Room Radio [Hard Techno Mix] Los Angeles Pop Up 05/03/24"
+    }
+   ]
+  },
+  {
+   "city": "Medellín",
+   "country": "Colombia",
+   "lat": 6.24,
+   "lng": -75.58,
+   "videos": 9,
+   "evidence": [
+    {
+     "id": "89o4s6JYBFA",
+     "title": "SGUZR - DJ Set at Black Room Radio Latam America Tour Medellín | MARCH 06-25"
+    },
+    {
+     "id": "xZYcjzgiJZs",
+     "title": "BOGOTROIT - DJ Set at Black Room Radio Latam America Tour Medellín | MARCH 06-25"
+    },
+    {
+     "id": "6IZAfBvQnZ8",
+     "title": "A.OSUNA - DJ Set at Black Room Radio Latam America Tour Medellín | MARCH 06-25"
+    },
+    {
+     "id": "6V6bjgsb87k",
+     "title": "LEXA - DJ Set at Black Room Radio Latam America Tour Medellín | MARCH 06-25"
+    },
+    {
+     "id": "f10GaaKb2XY",
+     "title": "UNTITLED - DJ Set at Black Room Radio Latam America Tour Medellín | MARCH 06-25"
+    }
+   ]
+  },
+  {
+   "city": "Bogotá",
+   "country": "Colombia",
+   "lat": 4.71,
+   "lng": -74.07,
+   "videos": 14,
+   "evidence": [
+    {
+     "id": "Hb_WBh_rBN8",
+     "title": "SUNNY.K - DJ Set at Black Room Radio Latam America Tour Bogotá | MARCH 11-25"
+    },
+    {
+     "id": "PSDs4AmnOPk",
+     "title": "SABRIXOXO - DJ Set at Black Room Radio Latam America Tour Bogotá | MARCH 11-25"
+    },
+    {
+     "id": "T_6czPgtB6U",
+     "title": "LOURDES - DJ Set at Black Room Radio Latam America Tour Bogotá | MARCH 11-25"
+    },
+    {
+     "id": "fV5IJYu1YZs",
+     "title": "LANAT - DJ Set at Black Room Radio Latam America Tour Bogotá | MARCH 11-25"
+    },
+    {
+     "id": "vwSVw4ynlSg",
+     "title": "ROZZØ - DJ Set at Black Room Radio Latam America Tour Bogotá | MARCH 11-25"
+    }
+   ]
+  },
+  {
+   "city": "Lima",
+   "country": "Peru",
+   "lat": -12.05,
+   "lng": -77.04,
+   "videos": 4,
+   "evidence": [
+    {
+     "id": "cjjmt76Xv9k",
+     "title": "PAX - DJ Set at Black Room Radio Latam America Tour Lima | MARCH 13-25"
+    },
+    {
+     "id": "KhRQVAspR5w",
+     "title": "JIM NEYRA - DJ Set at Black Room Radio Latam America Tour Lima | MARCH 13-25"
+    },
+    {
+     "id": "w7X60S8gPPU",
+     "title": "JUDAS - DJ Set at Black Room Radio Latam America Tour Lima | MARCH 13-25"
+    },
+    {
+     "id": "ZknWrjOc0bM",
+     "title": "THEPHOBIANPROJECT - DJ Set at Black Room Radio Latam America Tour Lima | MARCH 13-25"
+    }
+   ]
+  },
+  {
+   "city": "La Paz",
+   "country": "Bolivia",
+   "lat": -16.49,
+   "lng": -68.12,
+   "videos": 6,
+   "evidence": [
+    {
+     "id": "mRi4oZ7v4tg",
+     "title": "EROFEX - DJ Set at Black Room Radio Latam America Tour La Paz | MARCH 20-25"
+    },
+    {
+     "id": "qARZDe5F5zE",
+     "title": "ANDRA - DJ Set at Black Room Radio Latam America Tour La Paz | MARCH 20-25"
+    },
+    {
+     "id": "Vk7lIOhwSiY",
+     "title": "2X2X - DJ Set at Black Room Radio Latam America Tour La Paz | MARCH 20-25"
+    },
+    {
+     "id": "Mh_8w13ayQQ",
+     "title": "ALUNA SOUND - DJ Set at Black Room Radio Latam America Tour La Paz | MARCH 20-25"
+    },
+    {
+     "id": "nGjEwsNh97c",
+     "title": "IMMA BE - DJ Set at Black Room Radio Latam America Tour La Paz | MARCH 20-25"
+    }
+   ]
+  },
+  {
+   "city": "Santiago",
+   "country": "Chile",
+   "lat": -33.45,
+   "lng": -70.67,
+   "videos": 10,
+   "evidence": [
+    {
+     "id": "0Vb-jJIbk1E",
+     "title": "KATA MERCADO - DJ Set at Black Room Radio Latam America Tour Santiago | MARCH 30-25"
+    },
+    {
+     "id": "6Z2Obozt4MU",
+     "title": "KATALINA SCHWARZ - DJ Set at Black Room Radio Latam America Tour Santiago | MARCH 30-25"
+    },
+    {
+     "id": "9LNlgfzKJtc",
+     "title": "CAMI MÁRQUEZ - DJ Set at Black Room Radio Latam America Tour Santiago | MARCH 30-25"
+    },
+    {
+     "id": "LQSdWOGRLXQ",
+     "title": "66HZ - DJ Set at Black Room Radio Latam America Tour Santiago | MARCH 30-25"
+    },
+    {
+     "id": "mLXUVeUPfEU",
+     "title": "AALAN - DJ Set at Black Room Radio Latam America Tour Santiago | MARCH 30-25"
+    }
+   ]
+  },
+  {
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "lat": -34.6,
+   "lng": -58.38,
+   "videos": 4,
+   "evidence": [
+    {
+     "id": "NZBILKZQPOU",
+     "title": "FU - Hard Techno/Hard Groove DJ Set at Black Room Radio Buenos Aires | OCT 27-2025"
+    },
+    {
+     "id": "x-jN57IZjhw",
+     "title": "LULITH - DJ Set at Black Room Radio Buenos Aires | OCT 27-2025"
+    },
+    {
+     "id": "hM5pNBY5z7A",
+     "title": "REBEKAOS - Hard Groove DJ Set at Black Room Radio Buenos Aires | OCT 20-25"
+    },
+    {
+     "id": "xskyc_Z3Yoc",
+     "title": "PROJECT Z - DJ Set at Black Room Radio Buenos Aires | OCT 20-25"
+    }
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "lat": 40.42,
+   "lng": -3.7,
+   "videos": 15,
+   "evidence": [
+    {
+     "id": "W9WhbEiq7Yc",
+     "title": "JRG | 15 segundos en Madrid | Black Room Radio #Shorts"
+    },
+    {
+     "id": "PHvRzmC_NI0",
+     "title": "JRG | One minute in Madrid | Black Room Radio #Shorts"
+    },
+    {
+     "id": "91RIoJK2gCs",
+     "title": "SANCER | Un minuto de hard trance en Madrid | Black Room Radio #Shorts"
+    },
+    {
+     "id": "iVJzPXtSYCg",
+     "title": "JRG | 30 seconds in Madrid | Black Room Radio #Shorts"
+    },
+    {
+     "id": "9yOlIAZCzOo",
+     "title": "JRG en Madrid | Black Room Radio #Shorts"
+    }
+   ]
+  },
+  {
+   "city": "Caracas",
+   "country": "Venezuela",
+   "lat": 10.48,
+   "lng": -66.9,
+   "videos": 19,
+   "evidence": [
+    {
+     "id": "ouWW81in5cM",
+     "title": "GERARD VALERA | 47 segundos desde Caracas | Black Room Radio #Shorts"
+    },
+    {
+     "id": "R473sdYaIfA",
+     "title": "RYZIO | 49 segundos desde Caracas | Black Room Radio #Shorts"
+    },
+    {
+     "id": "vJgbvYINVmg",
+     "title": "HANNAH EAST | 51 segundos desde Caracas | Black Room Radio #Shorts"
+    },
+    {
+     "id": "2KyoGyoJMFE",
+     "title": "RYZIO | 44 segundos en Caracas | Black Room Radio #Shorts"
+    },
+    {
+     "id": "3WM54dQSvdo",
+     "title": "HANNAH EAST | 43 segundos en Caracas | Black Room Radio #Shorts"
+    }
+   ]
+  }
+ ],
+ "needsConfirmation": [
+  {
+   "city": "Mexico City",
+   "country": "Mexico",
+   "lat": 19.43,
+   "lng": -99.13,
+   "videos": 7,
+   "evidence": [
+    {
+     "id": "-oN5wmkEvZE",
+     "title": "IRON BOARD - DJ Set at Black Room Radio Latam America Tour México | MARCH 01-25"
+    },
+    {
+     "id": "8-7EsCyskXY",
+     "title": "MR INCREÍBLE - DJ Set at Black Room Radio Latam America Tour México  | MARCH 01-25"
+    },
+    {
+     "id": "IC7B-ujTil8",
+     "title": "DEENIA - DJ Set at Black Room Radio Latam America Tour México  | MARCH 01-25"
+    },
+    {
+     "id": "O_TvkKHWK4g",
+     "title": "MAGNOLIA CORONADO - DJ Set at Black Room Radio Latam America Tour México  | MARCH 01-25"
+    },
+    {
+     "id": "pV0vazEWgP4",
+     "title": "ANN GARCIA - DJ Set at Black Room Radio Latam America Tour México  | MARCH 01-25"
+    }
+   ],
+   "why": "The titles say \"Tour México\" without naming the city. The country is proven, the city is not."
+  },
+  {
+   "city": "Berlin",
+   "country": "Germany",
+   "lat": 52.52,
+   "lng": 13.4,
+   "videos": 1,
+   "evidence": [
+    {
+     "id": "DIZH3en3W1s",
+     "title": "BLACKROOM BERLIN RADIO - DR REIN (HardHouseXTechno)"
+    }
+   ],
+   "why": "One video title only. It does not say whether the session was recorded in Berlin."
+  }
+ ],
+ "claimedOnMapWithoutPublicEvidence": [
+  {
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.71,
+   "lng": -74,
+   "videos": 0,
+   "why": "On the current map, but no session or event found in the public videos or event list."
+  }
+ ],
+ "addToGlobe": [
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "lat": 40.42,
+   "lng": -3.7
+  },
+  {
+   "city": "Caracas",
+   "country": "Venezuela",
+   "lat": 10.48,
+   "lng": -66.9
+  }
+ ],
+ "artists": [
+  "1-800-305",
+  "1-800-LOLITA",
+  "19.85",
+  "2X2X",
+  "66HZ",
+  "A.OSUNA",
+  "AALAN",
+  "ADELO",
+  "ADHILA",
+  "AGUS VILLEGAS",
+  "ALEX OCAMPO",
+  "ALMENART",
+  "ALUNA SOUND",
+  "ANAÎNA",
+  "ANASTASIA",
+  "ANDRA",
+  "ANGEL MORA",
+  "ANN GARCIA",
+  "ANNÅR",
+  "ANOLUXX",
+  "ANTIMATTER",
+  "ANTONELLA",
+  "ARIANA FEDELE",
+  "ARMONIKO",
+  "Aviator",
+  "AXPLAY",
+  "B444DLOVE",
+  "Bafomet",
+  "Bag of Drugs",
+  "BAHAMUNDI",
+  "BAMBI",
+  "Blair Sound System",
+  "BLUNTZ",
+  "BOGOTROIT",
+  "BVKIN",
+  "C:ØDE",
+  "CAMI MÁRQUEZ",
+  "Carbon Nerve",
+  "CARLO VENTO",
+  "CASJ",
+  "CEDEÑO",
+  "CELES RONDA",
+  "CHAMOY BABY",
+  "CHANDLER ALTMAN",
+  "CHENCNO",
+  "CHINO LI",
+  "CIMARRON",
+  "CLAWZ",
+  "CODEINE CORVETTE",
+  "CØL",
+  "COMMON POETRY",
+  "CREAM",
+  "CROSSSX",
+  "CÛLTÛS VÎS",
+  "CYBERIA LAIN",
+  "CYPHSS",
+  "DADREV",
+  "DDX",
+  "DEENIA",
+  "DEEP CLEANSING",
+  "DEINA",
+  "Del3ite",
+  "DELTA ECHO",
+  "DEMEN - TEK",
+  "DENISSE LEILANY",
+  "DIANA FRANCO",
+  "DIMELOJUJU",
+  "DIRTYSANCHEZ",
+  "DJ Prim",
+  "DOMNROB",
+  "DR REIN",
+  "DR. GRECO",
+  "DR.K",
+  "DRELO",
+  "DREM",
+  "DRO",
+  "Drpszn",
+  "DUALITY",
+  "DUVI",
+  "DUZ",
+  "EDD ENAND",
+  "EDDIE EDDIE",
+  "EL CAPITAN",
+  "EL GATO MALANDRO",
+  "ELA VAN WOLF",
+  "ELISE EMBER",
+  "ELLIOT GUETTA",
+  "EMMANUEL",
+  "EMP",
+  "EÒNAN",
+  "EROFEX",
+  "ERROR POLYNOMIAL",
+  "EZIO",
+  "EZPUNK",
+  "FALLEN ONE",
+  "FEDERICO BLANK",
+  "FELIZETA",
+  "FIAMA MOLINA",
+  "FIORELLA",
+  "FIUZA",
+  "Foresser",
+  "FRANCO LORENZO",
+  "FU",
+  "GABI",
+  "GERARD VALERA",
+  "GHOVVL",
+  "GIGI",
+  "GIOH CECATO",
+  "GIU GENIOLA",
+  "GLENN ANTLE",
+  "HANNAH EAST",
+  "HARDIN",
+  "HATHOR",
+  "HELLO KATY",
+  "HERBRIDO",
+  "HERESICKA",
+  "HOTARU",
+  "HYDROID",
+  "HYVRID",
+  "ILLSKIN",
+  "IMMA BE",
+  "INSTINCT",
+  "IRIS LEIDENSCHAFT",
+  "IRON BOARD",
+  "IVKA",
+  "IZZLO",
+  "J CARTRIEL",
+  "J GORBEA",
+  "JIM NEYRA",
+  "JORG BARR",
+  "Jøruko",
+  "JOSEFINA MUÑOZ",
+  "JOVAN",
+  "JRG",
+  "JUAN NUCIFORO",
+  "JUBATUS",
+  "JUDAS",
+  "JULI",
+  "JULIA KOVA",
+  "JULIEN",
+  "JYTTRO",
+  "KAIF",
+  "KARUTH",
+  "KATA MERCADO",
+  "KATALINA SCHWARZ",
+  "Kevin Bithell",
+  "KØRRIK",
+  "KRØK",
+  "KRYZ",
+  "KUJO",
+  "KXAH",
+  "LA BB",
+  "LANAT",
+  "LARRIE",
+  "LE NARDO",
+  "LEXA",
+  "LOURDES",
+  "LOW EARTH ORBIT",
+  "Lucia Reina",
+  "LULITH",
+  "LUVM1 H8M1",
+  "M-TEHK",
+  "Madison Kay",
+  "MADTRIM",
+  "MAGNOLIA CORONADO",
+  "MAHA FOURAR",
+  "MARCELO MORI",
+  "MARCIN MIERZ",
+  "MARGAUX",
+  "MARTINA HØBELAR",
+  "MARVIN DELGADO",
+  "MATRAKK",
+  "MATTEIDJ",
+  "MERDOK",
+  "MIGUEL PASIÓN",
+  "MILA GAMA",
+  "MILI PRIOLO",
+  "MISS PURPLE SHAMPOO",
+  "MOODSWING",
+  "MOON’S CHILDREN",
+  "MORET",
+  "MOSTROH",
+  "MØTE",
+  "MR INCREÍBLE",
+  "MVRPH",
+  "MWRWDTH",
+  "MYNA",
+  "N1NA",
+  "NAIJ TOSSI",
+  "NANO",
+  "NAOMI LUNA",
+  "Near Dark",
+  "NEBULA",
+  "NEOBABE",
+  "NIDALIEE",
+  "NIGHTRIIIP",
+  "NIOTECH",
+  "NIQI",
+  "NOVA",
+  "NOZZ",
+  "NUJIART",
+  "NYX",
+  "ØCRIS",
+  "ONBOARD",
+  "ONEFIVE",
+  "PARADEX",
+  "PAULA GARCÉS",
+  "PAX",
+  "PERT",
+  "PISAPIA",
+  "POISON CULT",
+  "PPZZ",
+  "PRAUZE",
+  "PRODGY",
+  "PROJECT Z",
+  "PROLETAR",
+  "PSICOFONIA",
+  "PÜCH",
+  "PURDY",
+  "PVR",
+  "QUETAMINE",
+  "RAMSESMARTZ",
+  "RAPTIS",
+  "RAPTURE",
+  "RBX",
+  "REBEKAOS",
+  "REDAX",
+  "REPARRA",
+  "ROBYN SIN LOVE",
+  "RONNIE KNOX",
+  "ROZZØ",
+  "RudeBoy",
+  "RUTHLESS",
+  "RYZIO",
+  "S!CK",
+  "S.D.R.V",
+  "SABINA PALMA",
+  "SABRIXOXO",
+  "SAIKU",
+  "SALVO",
+  "SAMSON",
+  "SANCER",
+  "SANCHEZ JR",
+  "SANDWICHO",
+  "SECOND CHANCEZ",
+  "SGUZR",
+  "SKAYZER",
+  "SOCIEDAD ANÓNIMA",
+  "SOKOLUV",
+  "SOMOS",
+  "SOPHHIAKAHN",
+  "SQUISHH",
+  "STEALTHY",
+  "STEFANO",
+  "STEPAN GUSAK",
+  "SUNNY.K",
+  "TABEA",
+  "TANJA MIJU",
+  "TATTOOPUDGE",
+  "TEATEO",
+  "TECHNOFA1RY",
+  "TEKNICAL DIFICULTED",
+  "THEPHOBIANPROJECT",
+  "TIA ARIEL",
+  "TOLII",
+  "TREP",
+  "TRIXXX THE TRIIP",
+  "TY DAVIS",
+  "TYSKK",
+  "UNTITLED",
+  "VELLOCET",
+  "VENUX",
+  "Vibraciones",
+  "VIOLETA",
+  "VLU",
+  "VRSA",
+  "VYPER",
+  "WALDEMAR",
+  "WIZZARD",
+  "XANA",
+  "XATURA",
+  "XPL",
+  "YARI",
+  "ZAMURAI",
+  "ZAYTEK",
+  "ZEROSUM",
+  "ZEUZ",
+  "Zuliano"
+ ]
+}
