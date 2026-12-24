@@ -244,7 +244,15 @@
       };
 
       let p, sz;
-      const id = new URLSearchParams(location.search).get('id');
+      // The home page links with Stripe product ids; map them to the keys used here
+      const stripeIds = {
+        "prod_TVEAUv7IdS540l": "red-room-tshirt",
+        "prod_TVEAbSZr7xnaGk": "electric-tshirt",
+        "prod_TVE9grPn2t4oZC": "phoenix-tshirt",
+        "prod_TVE7NMyBFB7RnH": "timeless-tshirt"
+      };
+      const rawId = new URLSearchParams(location.search).get('id');
+      const id = stripeIds[rawId] || rawId;
       p = products[id];
 
       if(p) {

@@ -1,0 +1,6 @@
+{
+ "about": "Black Room Femmes. The page and its links stay off until enabled is true and products has at least one complete item: id, name, price, image and sizes. image must be a file on this site.",
+ "example": {"id": "Stripe product id", "name": "", "price": null, "image": "/images/products/file.jpg", "alt": "", "sizes": []},
+ "enabled": false,
+ "products": []
+}

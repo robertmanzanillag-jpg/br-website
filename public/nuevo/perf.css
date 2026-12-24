@@ -1,0 +1,17 @@
+/* Loaded by index.html; scenes.js adds it by itself if the tag is missing. */
+/* the still of the corridor, under the 3D canvas */
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#stillr{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 90% at 50% 45%,#ff2212,#c4140b 45%,#570303)}
+#gl{opacity:0;transition:opacity .6s}#gl.in{opacity:1}
+/* without WebGL */
+.nogl canvas#gl,.nogl>#tee,.nogl>#globe{display:none}
+#turn.nogl{cursor:default;touch-action:auto}#turn.nogl::before{left:12%;right:12%}
+.turn .flat{position:absolute;inset:0;display:none}.turn.nogl .flat{display:block}
+.turn .flat canvas{position:absolute;inset:auto;height:auto;aspect-ratio:800/652;filter:drop-shadow(0 14px 18px #0005)}
+.flat canvas:first-child{width:78%;left:0;top:4%}.flat canvas:last-child{width:58%;right:0;bottom:5%}
+.world .cities{display:none}.world.nogl{aspect-ratio:auto}.world.nogl>span{display:none}
+.world.nogl .cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px) clamp(16px,2.4vw,40px);padding:clamp(20px,4vw,60px) 0;background:url(land.png) 30% 50%/cover no-repeat;background-blend-mode:multiply;background-color:#2a1613}
+.cities li{font-size:clamp(30px,4.4vw,64px);padding-inline:14px}.cities .mi{color:var(--hot)}
+/* modest phones: the same picture with cheaper paint */
+[data-tier="0"] .slab .sh{filter:none;background:radial-gradient(closest-side,#000c 40%,#0000)}
+[data-tier="0"] .slab b{box-shadow:0 0 50px #fff5}

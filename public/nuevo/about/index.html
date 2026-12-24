@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/nuevo/"><script>window.BR_LIVE===false&&document.querySelector('base').remove()</script>
+<!-- seo:start (written by scripts/nuevo/build-pages.mjs) -->
+<title>About | Black Room</title>
+<meta name="description" content="About Black Room, Miami: Miami, since 2023. Live events, a radio station, resident DJs and an academy.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blackroomus.com/about/" data-root="https://blackroomus.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Room">
+<meta property="og:title" content="About">
+<meta property="og:description" content="About Black Room, Miami: Miami, since 2023. Live events, a radio station, resident DJs and an academy.">
+<meta property="og:url" content="https://blackroomus.com/nuevo/about/">
+<meta property="og:image" content="https://blackroomus.com/images/black-room-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blackroomus.com/#organization","name":"Black Room","url":"https://blackroomus.com/","logo":"https://blackroomus.com/nuevo/logo.png","email":"info@blackroom.miami","foundingDate":"2023","sameAs":["https://instagram.com/blackroom.us","https://soundcloud.com/the-black-room-764777553","https://tiktok.com/@blackroom.us","https://www.youtube.com/@blackroom_us"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Black Room","item":"https://blackroomus.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://blackroomus.com/about/"}]}]}</script>
+<!-- seo:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="preload" href="blackroom-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="perf.css">
+</head>
+<body class="inner">
+
+<header class="top" id="top">
+  <a href="./" aria-label="Black Room, home"><img src="logo.png" alt="Black Room" width="204" height="154"></a>
+  <nav id="nav" aria-label="Main"><a href="events/">Events</a><a href="videos/">Videos</a><a href="residents/">Residents</a><a href="gallery/">Gallery</a><a href="shop/">Shop</a><a href="academy/">Academy</a></nav>
+  <a class="btn" href="events/">Tickets</a>
+  <button id="cb" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h16l-1 13H5zM8 8V6a4 4 0 0 1 8 0v2"/></svg><b id="cn" hidden>0</b></button>
+  <button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8h20M2 16h20"/></svg></button>
+</header>
+
+<main>
+<section id="home">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas><div id="endt"><p class="big">Welcome to the<br>Black Room</p><p>Built around sound, shared nights and the artists who make the scene move.</p></div><div id="fade"></div>
+    <div class="copy" id="copy">
+      <h1 id="eq" tabindex="-1" style="outline:0" aria-label="About"><i aria-hidden="true">A</i><i aria-hidden="true">b</i><i aria-hidden="true">o</i><i aria-hidden="true">u</i><i aria-hidden="true">t</i></h1>
+      <div><p id="lead">Miami, since 2023.</p>
+      <div class="go"><a class="btn" href="events/">See events</a><a class="btn o" href="videos/">Watch videos</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" data-p="home events" hidden>
+  <div class="in hd"><h2>Upcoming events</h2><div id="pv0" hidden><p>Preview only. Extra events are past Kong flyers used as samples.</p><div class="chips"><button aria-pressed="true" data-m="now">Kong now</button><button aria-pressed="false" data-m="many">Five events</button><button aria-pressed="false" data-m="none">No events</button></div></div></div>
+  <div id="evs"></div>
+</section>
+
+<section id="sets" data-p="home" aria-label="Videos" hidden>
+  <div class="in">
+    <div class="show">
+      <div><div id="jump" role="group" aria-label="Video type"><button aria-pressed="true" data-g="popular">Most watched</button><button aria-pressed="false" data-g="radio">Radio</button><button aria-pressed="false" data-g="live">Live events</button></div>
+        <div class="txt"><h2 id="vn">Videos</h2><p id="vm"></p><button class="btn" id="vp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg><span id="vt">Play set</span></button></div></div>
+      <div id="slot"><div id="wall" aria-hidden="true"></div></div>
+    </div>
+    <div class="row"><span id="vc"></span><button id="pv" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><button id="nx" aria-label="Next set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button></div>
+  </div>
+  <ul id="flow" aria-label="Sets"></ul>
+</section>
+
+<section id="residents" data-p="home residents" hidden>
+  <div class="in hd"><h2 class="dup" hidden>Residents</h2><p class="dup" hidden>The DJs who carry the Black Room sound across radio sessions, our own nights and guest dates.</p></div>
+  <div class="res">
+    <a style="--op:55% 40%" href="residents/zamurai/"><img loading="lazy" src="zamurai.jpg" alt="Zamurai behind the decks in red light"><div><b class="big">Zamurai</b><span>Argentina. Hypnotic, trance-leaning techno</span></div></a>
+    <a href="residents/proletar/"><img loading="lazy" src="proletar.jpg" alt="Proletar playing, in black and white"><div><b class="big">Proletar</b><span>Born in Romania, based in Miami</span></div></a>
+    <a href="residents/dadrev/"><img loading="lazy" src="dadrev.jpg" alt="Dadrev mixing under orange light"><div><b class="big">Dadrev</b><span>Bogotá. Producing for over 8 years</span></div></a>
+    <a style="--op:42% 60%" href="residents/domnrob/"><img loading="lazy" src="domnrob.jpg" alt="Domnrob facing a packed room"><div><b class="big">Domnrob</b><span>Venezuelan duo, founders of Black Room</span></div></a>
+  </div>
+</section>
+
+<section id="shop" data-p="home shop" hidden>
+  <div class="in">
+    <div class="turn" id="turn"><canvas id="tee" role="img" aria-label="Rotating 3D view of the selected T-shirt"></canvas></div>
+    <div><h2 class="big" id="sn">Red Room T-shirt</h2><p class="price">$55.00</p>
+      <div class="pick" id="pick" role="group" aria-label="Design"></div>
+      <div class="sizes" id="sizes" role="group" aria-label="Size"><button aria-pressed="false">S</button><button aria-pressed="false">M</button><button aria-pressed="false">L</button><button aria-pressed="false">XL</button></div>
+      <div class="go" style="margin:0"><button class="btn" id="ac">Pick a size</button><a class="lnk" href="shop/" id="sa">See the full shop</a></div>
+      <p class="hint">Drag the shirt to turn it. Free shipping over $75, express $14.99.</p></div>
+  </div>
+</section>
+
+<div id="pg" data-p="event resident gallery album academy about faq privacy terms cookies"><section class="bandp"><div class="in two"><h2>A community, first</h2><div class="prose"><p class="lead">Black Room is an independent underground techno community in Miami, built around sound, shared nights, and the artists who make the scene move.</p><p>Since 2023, we have brought people together through live events, Black Room Radio, and a growing network of residents and collaborators. Our focus is the music and the community around it: local roots, open exchange, and a dance floor that welcomes people who care about underground culture.</p><p>Black Room Radio shares DJ sessions and sounds from Miami and beyond. Our live events bring those sounds into the room, while our resident artists help shape the community and its musical direction.</p><h3>Booking and press</h3><p>For DJ bookings, artist submissions, interviews, and press requests, contact <a href="mailto:info@blackroom.miami">info@blackroom.miami</a>.</p><div class="links"><a class="btn" href="residents/">Meet the residents</a><a class="btn o" href="gallery/">See the gallery</a></div></div></div></section></div>
+<section id="net" data-p="home about">
+  <div class="in"><div><h2>From Miami, outward</h2>
+    <dl class="nums"><div><dt>artists featured</dt><dd class="big">280+</dd></div><div><dt>cities</dt><dd class="big">12</dd></div><div><dt>countries</dt><dd class="big">9</dd></div></dl></div>
+    <div class="world" id="world"><canvas id="globe" role="img" aria-label="Globe linking Miami, New York, Los Angeles, Mexico City, Madrid, Caracas, Medellín, Bogotá, Lima, La Paz, Santiago and Buenos Aires"></canvas></div></div>
+</section>
+
+<section id="worldv" data-p="videos" aria-label="Videos by country" hidden><div class="mapw"><div id="mapc"></div><div class="mapt" aria-live="polite"><h2 id="mapn">Pick a country</h2><p id="mapt">Every set, by the country it was played in.</p><p id="mapw"></p></div></div><ul id="mapl"></ul></section>
+<div id="rows" data-p="videos" hidden></div>
+<section id="allsets" data-p="videos" class="bandp" hidden><div class="in"><div class="hd"><h2>Every set</h2><label style="flex:0 1 340px"><span style="display:block;margin-bottom:6px;font-weight:600">Find a DJ or city</span><input class="fld" id="vq" type="search" autocomplete="off"></label></div><ul class="grid" id="vg" style="--ar:16/9"></ul><div class="more"><button class="btn" id="vmore">Show more</button></div></div></section>
+<section id="calendar-s" data-p="events" class="bandp" hidden><div class="in"><div class="hd"><h2>Calendar</h2><div class="mon"><button id="cp" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><b id="cm"></b><button id="cx" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button></div></div><div class="cal" id="cal"></div></div></section>
+<section id="past" data-p="events" class="bandp" hidden><div class="in"><h2>Past nights</h2><ul class="grid" id="pn"></ul></div></section>
+<section id="tees" data-p="shop" class="bandp" hidden><div class="in"><h2>All designs</h2><ul class="grid" id="tg" style="--ar:1/.82"></ul></div></section>
+
+</main>
+<dialog class="sheet" id="sheet"><header><b class="big" id="st"></b><button class="x">Close</button></header><div id="sb" style="display:contents"></div></dialog>
+<dialog class="sheet" id="cart"><header><b class="big">Your cart</b><button class="x">Close</button></header><div class="bd" id="cl"></div><div class="tot"><span>Subtotal</span><span id="ct"></span></div><footer><button class="btn" id="co">Check out</button><p id="cmsg" role="status" style="margin-top:12px"></p></footer></dialog>
+<dialog class="lb" id="lb" aria-label="Photo"><img id="li" alt=""><div><span id="lc"></span><button id="lp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3 6 12l9 9"/></svg></button><button id="ln" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 3 9 9-9 9"/></svg></button><button class="x">Close</button></div></dialog>
+<div id="shade" hidden></div>
+<aside id="tv" hidden aria-label="Video player"><div id="fr"></div><div id="ctl"><button id="tp" aria-label="Previous set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4v18H4zM21 3v18L9 12z"/></svg></button><button id="tb" aria-label="Back to videos"><span id="tn"></span></button><button id="tq" aria-label="Next set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h4v18h-4zM3 3v18l12-9z"/></svg></button><button id="tm" hidden>Minimize</button><button id="tx" aria-label="Close player">Close</button></div></aside>
+<footer>
+  <div class="in">
+    <div class="sub"><h2>Hear it first</h2>
+      <div id="sf" data-notify="footer"><p style="font-size:20px;margin-bottom:18px">New dates land on our Instagram first.</p><a class="btn" href="https://instagram.com/blackroom.us">@blackroom.us</a></div></div>
+    <div class="ft">
+      <div><a href="events/">Tickets</a><a href="calendar/">Calendar</a><a href="videos/">Videos</a><a href="gallery/">Gallery</a></div>
+      <div><a href="residents/">Residents</a><a href="academy/">Academy</a><a href="apply/">Apply</a><a href="about/" aria-current="page">About</a><a href="faq/">FAQ</a></div>
+      <div><a href="shop/">Shop</a><a href="partners/">Partners</a><a href="/login.html">Log in</a><a href="/claim.html">Claim token</a><a href="mailto:info@blackroom.miami">info@blackroom.miami</a></div>
+      <div><a href="https://instagram.com/blackroom.us">Instagram</a><a href="https://soundcloud.com/the-black-room-764777553">SoundCloud</a><a href="https://tiktok.com/@blackroom.us">TikTok</a><a href="https://www.youtube.com/@blackroom_us">YouTube</a></div>
+    </div>
+    <p class="end"><span>© 2026 Black Room, Miami, FL</span><span><a class="lnk" href="privacy/">Privacy</a> &nbsp; <a class="lnk" href="terms/">Terms</a> &nbsp; <a class="lnk" href="cookies/">Cookies</a></span></p>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+$('mb').onclick=()=>{const o=$('nav').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);$('top').classList.toggle('on',o||scrollY>innerHeight*2.1);if(o)$('nav').querySelector('a').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false);$('mb').focus();bar()}});
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('mb').setAttribute('aria-expanded',false)};
+const bar=()=>$('top').classList.toggle('on',scrollY>innerHeight*2.1||$('nav').classList.contains('open'));addEventListener('scroll',bar,{passive:true});bar();
+
+}
+</script>
+<script>
+/* Browser tab: the icon walks down the corridor, and the title calls you back when you leave */
+{const l=document.querySelector('link[rel=icon]'),c=document.createElement('canvas'),x=c.getContext('2d'),t0=document.title;c.width=c.height=32;let k=0;
+if(!matchMedia('(prefers-reduced-motion:reduce),(pointer:coarse)').matches)setInterval(()=>{if(document.hidden)return;k=(k+.125)%1;x.fillStyle='#030303';x.fillRect(0,0,32,32);x.fillStyle='#ff2414';x.fillRect(13,14,6,4);for(let i=0;i<4;i++){const d=Math.pow(1.75,i+k)*4.2,h=d*.74;x.globalAlpha=Math.min(1,.35+i*.22);x.strokeStyle=i<1?'#ff2414':'#fff';x.lineWidth=1+i*.7;x.strokeRect(16-d/2,16-h/2,d,h)}x.globalAlpha=1;l.href=c.toDataURL()},160);
+let was=t0;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=document.title;document.title='The room is still open'}else document.title=was})}
+</script>
+<script src="scenes.js"></script>
+<script src="events.js"></script>
+<script src="videos.js"></script>
+<script src="map.js"></script>
+<script src="media.js"></script>
+<script src="extras.js"></script>
+<script src="anniversary.js"></script>
+<script src="apply.js"></script>
+<script src="track.js"></script>
+<script src="notify.js"></script>
+<script src="pages.js"></script>
+<script src="i18n.js"></script>
+<script src="/js/analytics.js"></script>
+</body>
+</html>
