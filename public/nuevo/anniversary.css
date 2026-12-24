@@ -1,0 +1,133 @@
+/* anniversary/ : loaded only on that page. Colours come from the flyer: dark red to orange, cream and black tar. */
+.anni #home{display:none}
+.anni footer{position:relative}.anni.sell footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.anni.sell .top>.btn{display:none}
+@media(max-width:820px){.anni.sell #lg{margin-left:auto}}@media(max-width:379px){.anni.sell #cb{margin-left:auto}}
+.an{--cream:#ffefdc}
+.an-lead{font-size:clamp(19px,1.7vw,24px);line-height:1.4;max-width:34ch}
+.an h2{overflow-wrap:break-word}
+
+/* ---- opening: three doors, one per year, and what comes through them ---- */
+.an-top{position:relative;display:flex;min-height:max(680px,100vh);min-height:max(680px,100svh);overflow:hidden;color:var(--cream);background:#1a0605}
+.an-w{position:absolute;inset:0;perspective:900px;perspective-origin:71% 42%;--p:0}
+.an-w>*{position:absolute}
+.an-sky{inset:0;background:linear-gradient(#5e1614,#a62627 22%,#e42a30 46%,#fe5a3e 66%,#fea065 88%)}
+.an-cam{inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--p)*560px))}
+.an-cam i{position:absolute;left:71%;top:46%;width:min(76vw,120vh);height:min(50vw,79vh);margin:calc(min(50vw,79vh)/-2) 0 0 calc(min(76vw,120vh)/-2);border:clamp(9px,1.25vw,18px) solid var(--cream);box-shadow:0 0 70px #ffdcb088,inset 0 0 70px #ffdcb066}
+.an-cam i:nth-child(1){transform:translateZ(-1500px)}.an-cam i:nth-child(2){transform:translateZ(-620px)}
+/* the nearest door is black, so the title can cross it */
+.an-cam i:nth-child(3){transform:translateZ(60px);border-color:#140504;box-shadow:none}
+.an-hand{max-width:none;left:0;width:100%;height:auto;bottom:calc(-1*max(24vh,75.6vw - 95vh));transform:translateY(calc(var(--p)*-9%)) scale(calc(1 + var(--p)*.22));transform-origin:63% 70%;will-change:transform}
+.an-dark{inset:34% 0 0;background:linear-gradient(#0300,#030303b8 48%,#030303 96%)}
+.an-tx{position:relative;width:100%;margin-top:72px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(6px,2vh,26px) var(--g) clamp(22px,4vh,42px)}
+.an h1{outline:0;font-size:min(calc(108vw/var(--n)),calc(100vh/5.6));line-height:.83;margin-left:-.03em}.an h1 span{display:block}
+.an h1 .an-br{font-size:.42em;margin:0 0 .1em .06em}
+.an-base{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 60px;align-items:end}
+.an-when{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 28px;font-size:clamp(19px,1.75vw,26px);font-weight:600;line-height:1.3}
+.an-said{font-size:clamp(46px,6vw,92px);margin-bottom:10px}
+.an-clock{display:flex;gap:clamp(16px,2.8vw,44px)}
+.an-clock b{display:flex;font-size:clamp(58px,8vw,124px);line-height:.82}.an-clock b i{font-style:normal;width:.47em;text-align:center}
+.an-clock span{display:block;margin-top:10px;font-size:17px;font-weight:600}
+.an-act{display:grid;gap:12px;width:min(400px,100%)}.an-act .btn{min-height:60px;font-size:19px}.an-pr{font-size:17px;line-height:1.35;order:-1;font-weight:600}.an-pr span{display:block}.an-pr [data-f]{font-size:26px;font-weight:700;line-height:1.2}
+.an-two{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;grid-auto-flow:row}.an-two .btn{min-height:50px;font-size:16px;padding:0 10px}.an-two .fld{grid-column:1/-1}
+.an .btn:not(.o){background:var(--cream)}.an .btn:not(.o):hover{background:var(--hot)}
+@media(max-width:820px){
+ .an-top{min-height:max(640px,100vh);min-height:max(640px,100svh)}.an-w{perspective-origin:50% 42%}
+ .an h1{font-size:min(calc(226vw/var(--n)),14vh)}
+ .an-cam i{left:50%;top:56%;width:78vw;height:84vw;margin:-42vw 0 0 -39vw}
+ .an-hand{width:900px;left:calc(50% - 585px);bottom:-70px}
+ .an-dark{inset:42% 0 0;background:linear-gradient(#0300,#030303c4 40%,#030303 92%)}
+ .an-base{grid-template-columns:minmax(0,1fr);gap:14px}.an-act{width:100%}
+ .an-clock{justify-content:space-between;max-width:420px}.an-clock b{font-size:clamp(54px,17vw,76px)}.an-clock span{margin-top:6px;font-size:16px}
+}
+
+@media(max-width:820px) and (max-height:720px){.an-hand{width:700px;left:calc(50% - 455px);bottom:-20px}.an-cam i{top:62%}}
+
+/* ---- line-up, set like the flyer ---- */
+.an-line{padding-block:clamp(64px,8vw,130px)}
+.an-line .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(48px,8vw,120px);align-items:center}
+.an-line h2 span{display:block;font-size:clamp(88px,14.4vw,214px);line-height:.82}
+.an-line .an-lead{margin:26px 0 34px}
+.an-line ul{line-height:1.02}.an-line li{display:inline;white-space:nowrap}.an-line li:not(:last-child)::after{content:"\a0/";color:var(--hot)}
+.an-n0{font-size:clamp(34px,3.7vw,56px)}.an-n1{font-size:clamp(25px,2.4vw,36px);margin-top:20px;color:#d8d0cc}
+.an-line li a{text-decoration-thickness:2px;text-underline-offset:.1em;padding-block:9px}.an-line li a:hover{color:var(--hot)}
+@media(max-width:820px){.an-line .in{grid-template-columns:minmax(0,1fr)}.an-line .tilt{width:74%;order:2}.an-line h2 span{font-size:27vw}.an-line ul{line-height:1.12}}
+
+/* ---- four rooms. Each one is a box: back wall, two sides, ceiling, floor ---- */
+.an-rooms h2{margin-bottom:clamp(26px,3.6vw,56px)}
+.an-rooms ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.6vw,10px);background:var(--ink);border-block:clamp(6px,.6vw,10px) solid var(--ink)}
+.rm{--d:560px;--x:0;--y:0;position:relative;overflow:hidden;height:min(78vh,50vw);min-height:380px;background:#000;perspective:640px;contain:strict}
+.bx,.bx>i{position:absolute;inset:0}.bx{transform-style:preserve-3d;transform:translate3d(calc(var(--x)*-90px),calc(var(--y)*-70px),0) rotateY(calc(var(--x)*9deg)) rotateX(calc(var(--y)*-6deg));transition:transform .25s ease-out}
+.bx .bk{transform:translateZ(calc(var(--d)*-1))}
+.bx .wl{right:auto;width:var(--d);transform-origin:0 50%;transform:rotateY(90deg)}.bx .wr{left:auto;width:var(--d);transform-origin:100% 50%;transform:rotateY(-90deg)}
+.bx .ce{bottom:auto;height:var(--d);transform-origin:50% 0;transform:rotateX(-90deg)}.bx .fl{top:auto;height:var(--d);transform-origin:50% 100%;transform:rotateX(90deg)}
+.nm{position:absolute;inset:auto 0 0;padding:clamp(20px,2.6vw,42px)}.nm p{margin-top:12px;font-size:clamp(20px,1.7vw,26px);font-weight:700;line-height:1.2}
+.nm h3{font-size:clamp(66px,8.2vw,138px);font-weight:400;line-height:.84}
+.rm *{animation-play-state:paused}.rm.on *{animation-play-state:running}
+
+/* Red Room: the lit room at the end of the site's corridor, on a hard kick */
+.red .bk{background:radial-gradient(60% 70% at 50% 60%,#ff5a3c,#e01c12 45%,#7d0a06)}
+.red .wl,.red .wr{background:repeating-linear-gradient(90deg,#ff3b2b 0 7px,#5d0604 7px 70px)}
+.red .ce{background:repeating-linear-gradient(0deg,#ffd9c8 0 9px,#4a0403 9px 93px)}
+.red .fl{background:linear-gradient(0deg,#1a0101,#a4120b)}
+.red .x1{background:#ff2413;opacity:0;animation:kick .43s steps(1) infinite}@keyframes kick{0%{opacity:.34}25%,100%{opacity:0}}
+.red .x2{background:linear-gradient(#0000 45%,#1a0101d9)}
+.red h3{color:var(--ink)}
+
+/* Fragmented: a concrete room and a name that do not line up */
+.frag .bk{background:conic-gradient(from 20deg at 58% 42%,#d9d3cd 0 38deg,#4c4845 0 96deg,#a19a94 0 150deg,#221f1e 0 214deg,#857e79 0 262deg,#f6f3f0 0 300deg,#35312f 0)}
+.frag .wl{background:linear-gradient(112deg,#171514 30%,#57514d 0 52%,#262322 0 78%,#8d8680 0)}
+.frag .wr{background:linear-gradient(74deg,#8d8680 24%,#1d1a19 0 50%,#6a635f 0 66%,#292524 0)}
+.frag .ce{background:linear-gradient(20deg,#0d0c0b 48%,#3b3735 0)}.frag .fl{background:linear-gradient(-16deg,#3b3735 40%,#121010 0 70%,#575250 0)}
+.frag .x1{inset:12% 30% 34% 26%;background:var(--ink);clip-path:polygon(0 24%,62% 0,48% 58%);transform:translateZ(-260px);animation:shard 5.2s steps(5) infinite alternate}
+.frag .x2{inset:20% 12% 30% 52%;background:#0a0908;clip-path:polygon(18% 0,100% 40%,30% 100%);transform:translateZ(-150px);animation:shard 3.9s steps(4) infinite alternate-reverse}
+@keyframes shard{to{translate:9% -7%;rotate:14deg}}
+.frag .nm{background:linear-gradient(#0000,#0a0908e6 55%)}
+.frag h3{position:relative;color:#0000;padding-right:.2em}.frag h3 span{color:var(--ink);display:block;clip-path:polygon(0 0,100% 0,100% 34%,0 46%)}
+.frag h3::before,.frag h3::after{content:attr(data-t);position:absolute;inset:0;color:var(--ink)}
+.frag h3::before{clip-path:polygon(0 46%,100% 34%,100% 66%,0 60%);transform:translateX(.065em)}.frag h3::after{clip-path:polygon(0 60%,100% 66%,100% 110%,0 110%);transform:translateX(-.03em)}
+.frag.on h3::before{animation:slip 1.7s steps(3) infinite alternate}@keyframes slip{to{transform:translateX(.02em)}}
+
+/* Zaperoco: paper cut-outs in the colours of its own flyers, letters that jump */
+.zap .bk{background:radial-gradient(circle at 26% 30%,#f6e3bd 0 13%,#0000 13.3%),radial-gradient(circle at 74% 34%,#f2a324 0 25%,#0000 25.3%),radial-gradient(circle at 48% 86%,#120807 0 34%,#0000 34.3%),#d9271a}
+.zap .wl{background:radial-gradient(circle at 60% 30%,#d9271a 0 26%,#0000 26.4%),radial-gradient(circle at 20% 80%,#120807 0 30%,#0000 30.4%),#f0641c}
+.zap .wr{background:radial-gradient(circle at 40% 60%,#f2a324 0 30%,#0000 30.4%),radial-gradient(circle at 90% 10%,#f6e3bd 0 22%,#0000 22.4%),#b3190f}
+.zap .ce{background:repeating-linear-gradient(90deg,#120807 0 8%,#f2a324 8% 16%)}.zap .fl{background:repeating-linear-gradient(90deg,#d9271a 0 12.5%,#f6e3bd 12.5% 25%)}
+.zap .x1{inset:14% 58% 40% 8%;border-radius:50%;background:#120807;transform:translateZ(-300px);animation:hop .92s cubic-bezier(.3,0,.4,1) infinite alternate}
+.zap .x2{inset:8% 10% 52% 62%;border-radius:50%;background:#f6e3bd;transform:translateZ(-200px);animation:hop .92s -.46s cubic-bezier(.3,0,.4,1) infinite alternate}
+@keyframes hop{to{translate:0 -16%}}
+.zap .nm{background:linear-gradient(#0000,#120807f2 62%)}.zap h3{color:#f6e3bd}.zap h3 i{display:inline-block;font-style:normal;transform-origin:50% 100%;animation:jump .46s calc(var(--i)*-.13s) cubic-bezier(.3,0,.5,1) infinite alternate}@keyframes jump{to{transform:scaleY(1.24)}}
+
+/* Mew & Friends: a mirror ball and its lights crossing the walls */
+.mew{background:#160708}
+.mew .bk,.mew .wl,.mew .wr,.mew .ce,.mew .fl{overflow:hidden;background:#2b0d0e}.mew .wl,.mew .wr{background:#210a0b}.mew .ce{background:#120506}.mew .fl{background:#3a1312}
+.mew .bk::before,.mew .wl::before,.mew .wr::before,.mew .fl::before{content:"";position:absolute;inset:-10% -130px;background:radial-gradient(ellipse 13px 9px at 28px 24px,#ffefdc,#0000),radial-gradient(ellipse 9px 7px at 92px 66px,#ffb98f,#0000),radial-gradient(ellipse 11px 8px at 60px 108px,#ffefdc99,#0000);background-size:130px 130px;animation:drift 9s linear infinite}
+.mew .wl::before{animation-direction:reverse}@keyframes drift{to{transform:translateX(130px)}}
+.mew .x1{inset:9% auto auto 50%;width:min(15vw,21vh);height:min(15vw,21vh);margin-left:max(-7.5vw,-10.5vh);border-radius:50%;transform:translateZ(-240px);background:radial-gradient(circle at 34% 28%,#fff,#ffe2c4 18%,#a45c4a 52%,#2a0d0d 86%);box-shadow:0 0 90px #ffcfa455}
+.mew .x1::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#160708b0 0 2px,#0000 2px 12px),repeating-linear-gradient(90deg,#160708b0 0 2px,#0000 2px 12px)}
+.mew .x2{inset:0 50% auto;width:3px;height:9%;margin-left:-1px;background:#ffefdc;transform:translateZ(-240px)}
+.mew .nm{background:linear-gradient(#0000,#160708e6 60%)}.mew h3{color:var(--cream)}
+[data-tier="0"] .rm.on .bx *{animation-play-state:paused}
+@media(max-width:820px){.an-rooms ul{grid-template-columns:minmax(0,1fr)}.rm{height:88vw;min-height:330px;--d:440px;perspective:480px}.nm h3{font-size:20vw}.frag h3{font-size:19vw}.mew h3{font-size:18vw}.mew .x1{width:26vw;height:26vw;margin-left:-13vw}}
+
+/* ---- the rest ---- */
+[data-notify]:not(:empty){padding-top:clamp(56px,7vw,110px)}
+.an-out{padding-block:clamp(72px,9vw,150px) clamp(56px,7vw,110px)}
+.an-out .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,5vw,80px);align-items:center}
+.an-out .an-lead{margin-top:22px}.an-mk{margin-top:30px}.an-mk li{padding:14px 0;border-top:2px solid #3a302d;font-size:clamp(21px,2vw,29px);font-weight:700;line-height:1.2}
+.an-ph{display:grid;grid-template-columns:repeat(12,1fr)}.an-ph img{width:100%;aspect-ratio:3/2;object-fit:cover;height:auto}.an-ph img:first-child{grid-area:1/1/2/11}.an-ph img:nth-child(2){grid-area:2/5/3/13;margin-top:-16%;box-shadow:0 0 0 clamp(6px,.6vw,10px) var(--k)}.an-ph p{grid-column:1/-1;margin-top:16px;color:var(--mute)}.an-ph a{color:var(--ink)}
+.an-ask{padding-block:clamp(40px,5vw,80px)}.an-ask p a{display:inline-flex;align-items:center;min-height:44px}
+.an-desc p+p{padding-top:0}.an-desc p{padding-bottom:16px}
+.an-map{background:#dedbd7;color:#0d0908;padding-block:clamp(56px,7vw,110px)}.an-map h2{font-size:clamp(56px,7vw,110px)}.an-map .an-lead{margin:20px 0}
+.an-map iframe{display:block;width:100%;height:min(70vh,560px);border:clamp(6px,.6vw,10px) solid #0d0908;background:#0d0908}
+.an-map .btn:not(.o){background:#0d0908;color:var(--ink)}.an-map .btn:not(.o):hover{background:var(--red)}.an-map .btn.o{color:#0d0908;box-shadow:inset 0 0 0 2px #0d0908}.an-map .btn.o:hover{background:#0d0908;color:var(--ink)}
+.an-dir{margin-top:36px;max-width:460px}.an-dir label{display:block;font-weight:600;margin-bottom:8px}.an-dir div{display:flex;flex-wrap:wrap;gap:10px}.an-dir .fld{flex:1 1 210px;border:2px solid #0d0908;background:#fff;color:#0d0908;min-height:52px}.an-dir small{display:block;margin-top:10px;font-size:15px}
+.an-copy{margin-top:10px}.an-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){.an-out .in{grid-template-columns:minmax(0,1fr)}.an-map iframe{height:62vh}}
+
+/* the ticket button that stays: it comes up when the one in the opening is out of sight */
+.an-bar{position:fixed;z-index:14;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#0a0605;transform:translateY(101%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.an-bar.up{transform:none;visibility:visible}.an-bar p{line-height:1.25}.an-bar b{display:block;font-size:18px}.an-bar span{font-size:16px}
+.an-bar .btn:not(.o){background:var(--red);color:#fff}.an-bar .btn:not(.o):hover{background:#0a0605}
+.anni.sell #tv.dock{bottom:152px}
+@media(max-width:820px){.an-bar .btn{flex:0 1 auto;padding:0 20px}}

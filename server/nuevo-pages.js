@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { BASE, NOINDEX, SITE, FINAL } from './nuevo-config.js';
+import { anniversary, special } from './nuevo-anniversary.js';
 
 export const DIR = fileURLToPath(new URL('../public/nuevo/', import.meta.url));
 const read = f => readFileSync(DIR + f, 'utf8');
@@ -73,6 +74,7 @@ export const page = (k, id, data = {}) => {
     return make({ path, title: e.title, lead: SH.when(e), doc: SH.title.event(e), desc: cut(`${SH.when(e)}${e.time ? ', ' + e.time.replace(':00', '') : ''}${e.venue ? ' at ' + SH.place(e) : ''}. ${e.description}`),
       body: V.event(e, img, { old: old(e) }), image: e.image || share, w: e.image ? 0 : 1200, h: 630, crumbs: crumbs(['Events', 'events/'], [e.title, path]), ld: old(e) ? [] : [eventLD(e, FINAL + path)] });
   }
+  if (k === 'anniversary') { const a = anniversary(ev, { SITE, BASE, FINAL, eventLD, eventPath: e => `events/${SH.eslug(e)}/` }); return make({ ...a, crumbs: crumbs(['Events', 'events/'], [a.title, a.path]) }); }
   if (k === 'resident') {
     const r = R[id], path = `residents/${id}/`;
     return make({ path, title: r.n, lead: r.t, doc: SH.title.resident(r), desc: cut(r.b[0]), body: V.bio(id, r), image: SITE + BASE + r.h, w: 0, crumbs: crumbs(['Residents', 'residents/'], [r.n, path]) });
@@ -116,7 +118,8 @@ export const render = (src, p, data = {}) => {
   let first = true;
   let s = src.replace(/<style>[\s\S]*?<\/style>\n?/g, () => first ? (first = false, '<link rel="stylesheet" href="site.css">\n' + (len > 10 ? `<style>#eq{font-size:min(${(200 / len).toFixed(2)}vw,20vh)}@media(min-width:1000px){#eq{font-size:min(${(150 / len).toFixed(2)}vw,26vh)}}</style>\n` : '')) : '');
   s = top(s, p);
-  s = fill(s, /<body>/, () => '<body class="inner">');
+  s = fill(s, /<body>/, () => `<body class="inner${p.k === 'anniversary' ? ' anni' + (p.sell ? ' sell' : '') : ''}">`);
+  if (p.k === 'anniversary') s = s.replace('</head>', '<link rel="stylesheet" href="anniversary.css">\n</head>');
   s = fill(s, /(<h1 id="eq"[^>]*aria-label=")[^"]*("[^>]*>)[\s\S]*?<\/h1>/, (_, a, b) => a + esc(p.title) + b + SH.letters(p.title) + '</h1>');
   s = fill(s, /(<p id="lead">)[\s\S]*?<\/p>/, (_, a) => a + esc(p.lead) + '</p>');
   s = fill(s, /<(section|div) ([^>]*?)data-p="([^"]*)"([^>]*)>/g, (m, tag, a, ps, b) => (/id="pg"/.test(a) ? p.body : ps.split(' ').includes(show)) ? m : `<${tag} ${a}data-p="${ps}"${b} hidden>`);
@@ -130,7 +133,7 @@ export const render = (src, p, data = {}) => {
     const ev = data.events || [], now = today();
     put('pn', ev.filter(e => iso(e) < now).map(e => V.evCard(e, '')).join(''));
     /* the same panel events.js draws, minus the parts that move */
-    put('evs', ev.filter(e => iso(e) >= now).reverse().map(e => `<article class="ev"><div class="in"><a class="tilt" href="events/${SH.eslug(e)}/" tabindex="-1" aria-hidden="true"><div class="slab"><b></b><i class="sh"></i><i></i>${e.image ? `<img src="${esc(e.image)}" alt="">` : ''}<u></u></div></a><div class="tx"><h3 class="big" style="--n:${Math.min(1, Math.max(.7, 20 / Math.max(20, e.title.length)))}"><a href="events/${SH.eslug(e)}/">${esc(e.title)}</a></h3><dl class="facts"><div><dt>Date</dt><dd>${SH.nice(iso(e))}</dd></div>${e.time ? `<div><dt>Starts</dt><dd>${esc(e.time.replace(':00', ''))}</dd></div>` : ''}<div><dt>Venue</dt><dd>${esc(SH.place(e) || 'Miami')}</dd></div></dl><p>${esc(cut(e.description, 230))}</p></div></div></article>`).join(''));
+    put('evs', ev.filter(e => iso(e) >= now).reverse().map(e => `<article class="ev"><div class="in"><a class="tilt" href="${special(e) || `events/${SH.eslug(e)}/`}" tabindex="-1" aria-hidden="true"><div class="slab"><b></b><i class="sh"></i><i></i>${e.image ? `<img src="${esc(e.image)}" alt="">` : ''}<u></u></div></a><div class="tx"><h3 class="big" style="--n:${Math.min(1, Math.max(.7, 20 / Math.max(20, e.title.length)))}"><a href="${special(e) || `events/${SH.eslug(e)}/`}">${esc(e.title)}</a></h3><dl class="facts"><div><dt>Date</dt><dd>${SH.nice(iso(e))}</dd></div>${e.time ? `<div><dt>Starts</dt><dd>${esc(e.time.replace(':00', ''))}</dd></div>` : ''}<div><dt>Venue</dt><dd>${esc(SH.place(e) || 'Miami')}</dd></div></dl><p>${esc(cut(e.description, 230))}</p></div></div></article>`).join(''));
   }
   return s;
 };

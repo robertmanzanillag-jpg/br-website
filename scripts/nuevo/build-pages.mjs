@@ -31,7 +31,7 @@ try {
 
 const data = { events, albums, legal, extra }, slugs = SH.aslugs(albums);
 if (new Set(events.map(e => e.id.slice(0, 8))).size !== events.length) throw new Error('two events share the first 8 characters of their id');
-const routes = [...['events', 'calendar', 'videos', 'residents', 'gallery', 'shop', 'academy', 'about', 'faq', 'privacy', 'terms', 'cookies', ...Object.keys(extra)].map(k => [k]),
+const routes = [...['events', 'anniversary', 'calendar', 'videos', 'residents', 'gallery', 'shop', 'academy', 'about', 'faq', 'privacy', 'terms', 'cookies', ...Object.keys(extra)].map(k => [k]),
   ...Object.keys(SH.R).map(id => ['resident', id]), ...slugs.map(s => ['album', s]), ...events.map(e => ['event', e.id])];
 
 const src = source(), out = new Map(), index = front(src, data);

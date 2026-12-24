@@ -4,6 +4,7 @@
 import express from 'express';
 import { existsSync, readFileSync } from 'node:fs';
 import { BASE, NOINDEX, FINAL, KONG_EVENTS } from './nuevo-config.js';
+import { phase } from './nuevo-anniversary.js';
 import { DIR, SH, normalise, byDate, today, page, render, front, source } from './nuevo-pages.js';
 
 const HOUR = 36e5, RETRY = 5 * 6e4, STRIPE = ['success', 'session_id', 'canceled', 'cancelled'];
@@ -82,13 +83,14 @@ export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = pr
   /* the front page, the events page and the sitemap follow the live list too, so nothing is announced after its night */
   const fresh = (path, type, draw) => { let kept = '', made = ''; r.get(at(path), safe(async (req, res, nx) => {
     if (req.path !== at(path)) return nx();
-    const d = await events(), k = (d.updated || 'saved') + today();
+    const d = await events(), k = (d.updated || 'saved') + today() + phase(d.events);
     if (k !== kept) { made = draw(d.events); kept = k; }
     mark(res); res.set({ 'Content-Type': type, 'Cache-Control': 'no-cache' }).send(made);
   })); };
   const text = 'text/html; charset=utf-8';
   fresh('', text, ev => front(source(), { events: ev }));
   fresh('events/', text, ev => render(src(), page('events', null, { events: ev }), { events: ev }));
+  fresh('anniversary/', text, ev => render(src(), page('anniversary', null, { events: ev }), { events: ev }));
   fresh('sitemap.xml', 'application/xml; charset=utf-8', ev => { const s = readFileSync(DIR + 'sitemap.xml', 'utf8');
     const more = ev.map(e => `${FINAL}events/${SH.eslug(e)}/`).filter(u => !s.includes(`<loc>${SH.esc(u)}</loc>`));
     return s.replace('</urlset>', more.map(u => `  <url><loc>${SH.esc(u)}</loc></url>\n`).join('') + '</urlset>'); });
@@ -98,7 +100,7 @@ export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = pr
   const files = express.static(DIR, { index: 'index.html', redirect: true, setHeaders: (res, f) => { if (NOINDEX) res.set('X-Robots-Tag', 'noindex'); res.set('Cache-Control', /\.(html|json|xml)$/.test(f) ? 'no-cache' : 'public, max-age=3600'); } });
   r.use(base || '/', files);
   /* what is left under our own addresses is a real 404, not the old front page with a 200 */
-  const own = /^(events|calendar|videos|residents|gallery|shop|academy|about|faq|privacy|terms|cookies)(\/|$)/;
+  const own = /^(events|anniversary|calendar|videos|residents|gallery|shop|academy|about|faq|privacy|terms|cookies)(\/|$)/;
   r.use((req, res, nx) => {
     if (!req.path.startsWith(BASE)) return nx();
     const p = req.path.slice(BASE.length);

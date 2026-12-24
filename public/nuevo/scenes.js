@@ -159,7 +159,8 @@ const S=add(home,c,{solid:true,draw,build,plain(){sub=null;shown=false;c.classLi
 sized(S,c);new ResizeObserver(()=>{measure();poke(S)}).observe(home);new ResizeObserver(measure).observe($('eq'));addEventListener('resize',measure);document.fonts?.ready.then(measure);
 addEventListener('title',()=>{measure();poke(S)});measure();pickStill();
 /* three.js waits for the first paint */
-requestAnimationFrame(()=>setTimeout(()=>idle(S.init)));
+/* the anniversary page has its own opening, so the corridor waits until the reader leaves it */
+const begin=()=>document.body.classList.contains('anni')?addEventListener('page',begin,{once:true}):S.init();requestAnimationFrame(()=>setTimeout(()=>idle(begin)));
 }
 
 /* ---------- T-shirt ---------- */
