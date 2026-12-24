@@ -9,7 +9,7 @@ One line in the server entry file, **after** `const app = express()` and `compre
 try { app.use((await import('./server/nuevo-routes.js')).default()); } catch (e) { console.error('new site is off:', e.message); }
 ```
 
-Needs Node 18 or newer. It only answers GET and HEAD; everything it does not know passes on to the old site.
+Needs Node 18 or newer. The pages only answer GET and HEAD; everything it does not know passes on to the old site.
 Without this line the static pages still work if the server serves folder indexes, but newly published events
 have no page of their own, unknown addresses show the old front page, and `/api/past-events` does not exist
 (the browser then uses `past-events.json`).
@@ -34,6 +34,26 @@ After changing either, or after any change to `index.html`, `pages.js`, `gallery
 ```
 node scripts/nuevo/build-pages.mjs          # --check only tells whether something is out of date
 ```
+
+## Contacts and counts
+
+The same mount line also brings:
+
+- `POST /api/nuevo/contacts`: the "Tell me about the next event" form (`public/nuevo/notify.js` fills every `[data-notify]`).
+  Kept in the table `nuevo_contacts` of `DATABASE_URL`. No database: the form says it could not save. It sends no messages.
+- `/api/nuevo/contacts/leave/<token>`: the personal link to leave the list. Put it in every message; it comes in the CSV.
+- `POST /api/nuevo/track`: daily totals in `nuevo_counts` (`public/nuevo/track.js`), nothing about any one person.
+- `<BASE>informe/`, `/api/nuevo/admin/*`: report, contact list, CSV, delete. **These do not exist unless `BR_NUEVO_ADMIN=1`**,
+  and then need `req.session.user.isAdmin === true`, so the mount line must also be **below** `app.use(session(...))`.
+  Before turning it on: `routes/register.js` accepts any email without checking it, and other routes make one fixed email
+  an admin. Make sure that account already exists and nobody else can register it.
+
+Tables are created on first use. `CONSENT` in `nuevo-contacts.js` and `notify.js` holds the words people agree to: never edit
+a version that was live, add a new one in both. Other scripts report through
+`dispatchEvent(new CustomEvent('br:track',{detail:{event:'form_sent',item:'booking'}}))`. Advertising ids go in `PIXELS`, at the
+top of `track.js`; empty means nothing loads.
+
+Tests, on a throwaway local database: `TEST_DATABASE_URL=postgres://localhost/test node scripts/nuevo/contacts.test.mjs`
 
 ## Launch day
 

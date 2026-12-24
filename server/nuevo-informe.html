@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<title>Informe | Black Room</title><link rel="icon" href="%BASE%logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+@font-face{font-family:"Black Room Display";src:url(%BASE%blackroom-display.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#f6f3f0;--mute:#b5adaa;--hot:#ff3b2b;--line:#3a302d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#030303;color:var(--ink);font:400 17px/1.5 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif}
+main{width:min(1120px,100% - 36px);margin-inline:auto;padding-block:32px 90px}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}h1,h2,.big{font-family:"Black Room Display","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+h1{font-size:clamp(48px,11vw,96px)}h2{font-size:clamp(32px,6vw,52px)}section{margin-top:64px}section>p{max-width:64ch;margin-top:12px}
+.f{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:26px}.f label,.lb label{display:grid;gap:5px;font-weight:600;font-size:16px}
+input,select,button,.b{min-height:46px;padding:0 14px;border:1.5px solid #6a615e;border-radius:0;background:#0b0808;color:var(--ink);font:500 16px "Familjen Grotesk",Arial,sans-serif;max-width:100%}
+button,.b{display:inline-flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;text-decoration:none}button:hover,button[aria-pressed=true],.b:hover{background:var(--ink);color:#0a0605}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px 30px;margin-top:40px}.k div{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:12px}.k dd{order:-1;font-size:clamp(48px,9vw,76px)}
+.t{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}.t th,.t td{text-align:right;padding:11px 0 11px 14px;border-bottom:1px solid var(--line);vertical-align:top}.t th{font-weight:600;color:var(--mute);font-size:15px;line-height:1.25;vertical-align:bottom}.t th:first-child,.t td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere;width:46%}.t small{display:block;color:var(--mute);font-size:15px}
+.bar{display:block;height:6px;margin-top:7px;background:var(--hot);border-radius:0 3px 3px 0;min-width:2px}
+.note{border:2px solid var(--ink);padding:20px 22px;margin-top:40px}.note p+p{margin-top:10px}.note p,.none{max-width:70ch}.none{margin-top:18px;color:var(--mute)}
+.lb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}.lb input,.lb select{width:100%}
+#links{list-style:none;margin-top:14px}#links li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}#links div{flex:1 1 260px}#links code{display:block;font:15px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);overflow-wrap:anywhere}
+.c li{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.c{margin-top:18px;list-style:none}.c b{overflow-wrap:anywhere;display:block}.c small{color:var(--mute);font-size:15px;display:block}.c button{flex:none}
+@media(max-width:560px){.k{grid-template-columns:1fr 1fr}.t th,.t td{padding-left:8px}.t th{font-size:14px}.t th:first-child,.t td:first-child{width:36%}}
+</style>
+</head>
+<body><main>
+<h1>Informe</h1>
+<div class="f"><button data-d="1">Hoy</button><button data-d="7">7 días</button><button data-d="30" aria-pressed="true">30 días</button><button data-d="90">90 días</button>
+<label>Desde<input type="date" id="from"></label><label>Hasta<input type="date" id="to"></label>
+<label>Contar la fuente<select id="by"><option value="last">por donde llegó la última vez</option><option value="first">por donde llegó primero</option></select></label></div>
+<p id="msg" role="status" class="none"></p>
+<div id="out" hidden>
+<dl class="k" id="k"></dl>
+<div class="note"><p><b>Un clic en Entradas no es una venta.</b> Aquí termina lo que ve esta página: la compra se completa en Kong, y Kong no nos dice cuántas se cerraron.</p>
+<p>Para ver ventas reales, Kong tendría que guardar la fuente y la campaña que vengan en el enlace de entradas (utm_source y utm_campaign), y devolver por cada compra: evento, cantidad de entradas, monto, fecha, fuente, campaña y si se reembolsó. Sin nombres ni emails.</p></div>
+<section><h2>Por fuente</h2><div id="sources"></div></section>
+<section><h2>Por campaña</h2><div id="campaigns"></div></section>
+<section><h2>Día a día</h2><div id="days"></div></section>
+<section><h2>Páginas más vistas</h2><div id="pages"></div></section>
+<section><h2>Entradas por evento</h2><div id="tickets"></div></section>
+<section><h2>Países del mapa</h2><div id="countries"></div></section>
+</div>
+<section><h2>Crear enlaces</h2><p>Usa un enlace distinto en cada red y sabrás cuál trae gente. Sin esto, mucho de lo que llega de TikTok o WhatsApp aparece como directo.</p>
+<div class="lb"><label>A qué página<select id="lp"><option value="">Portada</option><option value="events/">Eventos</option><option value="calendar/">Calendario</option><option value="videos/">Videos</option><option value="residents/">Residentes</option><option value="gallery/">Galería</option><option value="shop/">Tienda</option><option value="academy/">Academia</option></select></label>
+<label>Nombre de la campaña<input id="lc" maxlength="50" autocomplete="off" placeholder="aniversario-reel-1"></label></div>
+<ul id="links"></ul></section>
+<section><h2>Contactos</h2><p>Personas que pidieron que les avisemos del próximo evento. Escríbeles solo sobre eso, y pon en cada mensaje su enlace para salir: viene en el archivo, uno distinto por persona.</p>
+<div class="f"><a class="b" href="/api/nuevo/admin/contacts.csv" download>Descargar CSV</a></div><p class="none" id="cn" role="status"></p><ul class="c" id="cl"></ul><div class="f"><button id="cm" hidden>Ver más</button></div></section>
+<section><h2>Cómo se cuenta</h2><p>Una visita empieza cuando alguien abre el sitio en una pestaña, o vuelve a entrar desde otra fuente. Los clics son por cada 100 visitas, y una persona puede hacer varios. No se cuentan robots, ni quien pidió no ser medido en su navegador, ni tú con la sesión de administrador abierta. Los días van con la hora de Miami. No se guarda quién es cada persona.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Number(n).toLocaleString('es'),BASE='%BASE%';
+const NET={direct:'Directo o sin dato',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',google:'Google',facebook:'Facebook',meta:'Facebook o Instagram',whatsapp:'WhatsApp',email:'Email',kong:'Kong',soundcloud:'SoundCloud',site:'Página vieja de Black Room',other:'Otras',x:'X',bing:'Bing',telegram:'Telegram',spotify:'Spotify',linktree:'Linktree'};
+const PAGE={home:'Portada',events:'Eventos',calendar:'Calendario',videos:'Videos',residents:'Residentes',gallery:'Galería',shop:'Tienda',academy:'Academia',about:'Nosotros',faq:'Preguntas',privacy:'Privacidad',terms:'Términos',cookies:'Cookies',other:'Otras'};
+const has=(o,k)=>Object.hasOwn(o,k)?o[k]:null,rate=(a,b)=>b?(a/b*100).toLocaleString('es',{maximumFractionDigits:1}):'sin visitas';
+const MES='ene feb mar abr may jun jul ago sep oct nov dic'.split(' '),day=s=>{const[,m,d]=s.split('-');return`${+d} ${MES[m-1]}`};
+/* one table: name with a light bar under it, then the numbers. bar = which column the bar shows */
+const table=(id,rows,name,cols,none)=>{const top=Math.max(1,...rows.map(r=>r[cols[0][1]]));$(id).innerHTML=rows.length?`<table class="t"><thead><tr>${['',...cols.map(c=>c[0])].map((h,i)=>i?`<th scope="col">${h}</th>`:'<th scope="col"><span hidden>Nombre</span></th>').join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${name(r)}<i class="bar" style="width:${(r[cols[0][1]]/top*100).toFixed(1)}%" aria-hidden="true"></i></td>${cols.map(c=>`<td>${typeof c[1]==='function'?c[1](r):num(r[c[1]])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="none">${none}</p>`};
+const V=['Visitas','visit'],C=['Clics en Entradas','tickets_open'],T=['Clics por 100 visitas',r=>rate(r.tickets_open,r.visit)],empty='Todavía no hay nada en estas fechas.';
+let run=0;const load=async()=>{const me=++run;$('msg').textContent='Cargando…';try{const r=await fetch(`/api/nuevo/admin/report?from=${$('from').value}&to=${$('to').value}&by=${$('by').value}`),d=await r.json().catch(()=>({}));if(me!==run)return;
+ if(!d.ok)throw d.error==='dates'?'Revisa las fechas: la primera va antes que la última.':r.status===401||r.status===403?'Tu sesión se cerró. Entra otra vez y recarga la página.':'La base de datos no responde. Los números no se perdieron; prueba en unos minutos.';
+ $('msg').textContent='';$('out').hidden=false;const t=d.totals;
+ $('k').innerHTML=[['visitas',num(t.visit)],['clics en Entradas',num(t.tickets_open)],['clics por cada 100 visitas',rate(t.tickets_open,t.visit)],['contactos recibidos',num(t.contact_saved)],['formularios enviados',num(t.form_sent)],['pagos de tienda empezados',num(t.checkout_start)],['sets reproducidos',num(t.set_play)]].map(([a,b])=>`<div><dt>${a}</dt><dd class="big">${b}</dd></div>`).join('');
+ const net=s=>esc(has(NET,s)||s);
+ table('sources',d.sources,r=>net(r.name),[V,C,T],empty);
+ table('campaigns',d.campaigns,r=>`${esc(r.name)}<small>${net(r.source)}</small>`,[V,C,T],'Ninguna visita llegó con una campaña. Crea tus enlaces más abajo.');
+ table('days',d.days,r=>day(r.name),[V,C],empty);
+ table('pages',d.pages,r=>esc(has(PAGE,r.name)||r.name),[['Vistas','page_view'],C],empty);
+ table('tickets',d.tickets,r=>esc(r.name?r.name.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()):'Sin nombre'),[C],'Nadie ha pulsado Entradas en estas fechas.');
+ table('countries',d.countries,r=>esc(has({usa:'Estados Unidos',mexico:'México',spain:'España',peru:'Perú'},r.name)||r.name.replace(/^./,c=>c.toUpperCase())),[['Clics','map_country']],'Nadie ha tocado el mapa en estas fechas.')}catch(e){if(me===run){$('out').hidden=true;$('msg').textContent=typeof e==='string'?e:'No hubo conexión. Revisa tu internet y prueba otra vez.'}}};
+const miami=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(Date.now()-n*864e5),press=b=>document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const range=n=>{$('from').value=miami(n-1);$('to').value=miami(0)};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{press(b);range(+b.dataset.d);load()});$('from').onchange=$('to').onchange=()=>{press();load()};$('by').onchange=load;range(30);load();
+
+/* links */
+const slug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50),copy=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Cópialo a mano'}setTimeout(()=>b.textContent='Copiar',2500)};
+const links=()=>{const c=slug($('lc').value);$('links').innerHTML=[['Instagram','instagram','social'],['TikTok','tiktok','social'],['YouTube','youtube','social'],['WhatsApp','whatsapp','chat'],['Email','email','email']].map(([n,s,m])=>{const u=`${location.origin}${BASE}${$('lp').value}?utm_source=${s}&utm_medium=${m}${c?'&utm_campaign='+c:''}`;return`<li><div><b>${n}</b><code>${esc(u)}</code></div><button data-u="${esc(u)}" aria-label="Copiar enlace de ${n}">Copiar</button></li>`}).join('')};
+$('lp').onchange=$('lc').oninput=links;$('links').onclick=e=>{const b=e.target.closest('[data-u]');if(b)copy(b,b.dataset.u)};links();
+fetch('/api/past-events').then(r=>r.json()).then(d=>{const s=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f'’]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60).replace(/^-+|-+$/g,'')||'event';for(const e of d.events.filter(e=>e.date>=miami(0)).reverse()){const o=new Option(e.title,`events/${s(e.title)}-${String(e.id).slice(0,8)}/`);$('lp').options[0].after(o)}}).catch(()=>{});
+
+/* contacts */
+let last='';const more=async()=>{try{const r=await fetch('/api/nuevo/admin/contacts'+(last?'?before='+last:'')),d=await r.json();if(!d.ok)throw 0;$('cn').textContent=d.all?`${num(d.active)} en la lista, ${num(d.all-d.active)} se salieron.`:'Todavía no hay ninguno.';
+ $('cl').insertAdjacentHTML('beforeend',d.contacts.map(c=>`<li><div><b>${esc(c.contact)}</b><small>${[c.city,new Date(c.consent_at).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}),has(NET,c.source)||c.source,c.campaign,c.unsubscribed_at&&'se salió, no escribirle'].filter(Boolean).map(esc).join(', ')}</small></div><button data-id="${esc(c.id)}">Borrar</button></li>`).join(''));last=d.contacts.at(-1)?.id||last;$('cm').hidden=!d.more}catch{$('cn').textContent='No se pudo leer la lista ahora.'}};
+$('cm').onclick=more;more();
+$('cl').onclick=async e=>{const b=e.target.closest('[data-id]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar'},4000);return}
+ try{const r=await fetch('/api/nuevo/admin/contacts/'+b.dataset.id,{method:'DELETE',headers:{'X-Nuevo':'1'}});if(!r.ok)throw 0;b.closest('li').remove();$('cn').textContent='Contacto borrado.'}catch{$('cn').textContent='No se pudo borrar. Prueba otra vez.'}};
+</script>
+</body></html>

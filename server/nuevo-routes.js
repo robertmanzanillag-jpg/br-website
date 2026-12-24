@@ -1,9 +1,13 @@
 /* Server side of the new site. Mount it with one line, before express.static and before any catch-all (see README-nuevo.md):
      try { app.use((await import('./server/nuevo-routes.js')).default()); } catch (e) { console.error('new site is off:', e.message); }
-   It answers only GET and HEAD, keeps nothing but an hour of public event data in memory, and never throws. */
+   The pages answer only GET and HEAD and keep nothing but an hour of public event data in memory. The contact form and the
+   daily counts live in nuevo-contacts.js and nuevo-track.js. Nothing here throws. */
 import express from 'express';
 import { existsSync, readFileSync } from 'node:fs';
 import { BASE, NOINDEX, FINAL, KONG_EVENTS } from './nuevo-config.js';
+import { database } from './nuevo-shared.js';
+import contacts from './nuevo-contacts.js';
+import track from './nuevo-track.js';
 import { DIR, SH, normalise, byDate, today, page, render, front, source } from './nuevo-pages.js';
 
 const HOUR = 36e5, RETRY = 5 * 6e4, STRIPE = ['success', 'session_id', 'canceled', 'cancelled'];
@@ -23,8 +27,9 @@ const OLD = {
   'event-detail.html': (q, events) => { const e = events.find(x => x.id === one(q.id)); return [e ? `events/${SH.eslug(e)}/` : 'events/', ['id']]; }
 };
 
-export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = process.env.BR_NEW_SITE === '1', kongUrl = KONG_EVENTS, timeout = 8000 } = {}) {
+export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = process.env.BR_NEW_SITE === '1', kongUrl = KONG_EVENTS, timeout = 8000, db = database() } = {}) {
   const r = express.Router();
+  r.use(contacts({ db }), track({ db })); /* these two take POST, so they go before the GET-only line below */
   let cache = null, next = 0, asking = null;
 
   const ask = () => asking ??= (async () => {
