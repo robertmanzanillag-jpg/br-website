@@ -15,6 +15,8 @@ const one = v => String((Array.isArray(v) ? v[0] : v) ?? '');
 const OLD = {
   'events.html': () => ['events/'], 'videos.html': () => ['videos/'], 'residents.html': () => ['residents/'], 'media.html': () => ['gallery/'], 'gallery.html': () => ['gallery/'],
   'calendar.html': () => ['calendar/'], 'academy.html': () => ['academy/'], 'about.html': () => ['about/'], 'faq.html': () => ['faq/'],
+  'dj-for-us.html': () => ['apply/dj/'], 'open-deck.html': () => ['apply/open-decks/'], 'argentina-application.html': () => ['apply/argentina/'], 'brasil-dj-contest.html': () => ['apply/brasil/'],
+  'label-application.html': () => ['apply/label/'], 'join.html': () => ['apply/team/'], 'vendors.html': () => ['apply/vendor/'], 'vendor-application.html': () => ['apply/vendor/'],
   'privacy.html': () => ['privacy/'], 'terms.html': () => ['terms/'], 'cookies.html': () => ['cookies/'],
   'shop.html': q => STRIPE.some(k => k in q) ? null : ['shop/'],
   'product.html': q => /^[\w-]{1,60}$/.test(one(q.id)) ? ['shop/', ['id'], { id: one(q.id) }] : ['shop/', ['id']],
@@ -98,7 +100,7 @@ export default function nuevoRoutes({ fetchImpl = globalThis.fetch, newSite = pr
   const files = express.static(DIR, { index: 'index.html', redirect: true, setHeaders: (res, f) => { if (NOINDEX) res.set('X-Robots-Tag', 'noindex'); res.set('Cache-Control', /\.(html|json|xml)$/.test(f) ? 'no-cache' : 'public, max-age=3600'); } });
   r.use(base || '/', files);
   /* what is left under our own addresses is a real 404, not the old front page with a 200 */
-  const own = /^(events|calendar|videos|residents|gallery|shop|academy|about|faq|privacy|terms|cookies)(\/|$)/;
+  const own = /^(events|calendar|videos|residents|gallery|shop|academy|about|faq|privacy|terms|cookies|apply|partners)(\/|$)/;
   r.use((req, res, nx) => {
     if (!req.path.startsWith(BASE)) return nx();
     const p = req.path.slice(BASE.length);
