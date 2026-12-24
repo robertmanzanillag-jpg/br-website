@@ -96,7 +96,7 @@ const progress=id=>{if(!here(id)||!$('aps'))return;const s=S(id);$('aps').lastCh
 const send=id=>{const a=F[id],s=S(id);if(s.st)return; /* one at a time, whatever is pressed */
  let first=null;for(const f of fields(id)){const t=wrong(id,f);say(f,t);if(t)first??=f}
  if(first){const i=$('q-'+first.n);i.focus({preventScroll:true});i.closest('.q').scrollIntoView({block:'center'});return}
- const end=(ok,err)=>{if(s.st!=='sending')return;s.st=ok?'sent':'';s.err=ok?'':err;if(ok){s.v={};s.files=[]}s.pct=0;if(!here(id))return;
+ const end=(ok,err)=>{if(s.st!=='sending')return;s.st=ok?'sent':'';s.err=ok?'':err;if(ok)dispatchEvent(new CustomEvent('br:track',{detail:{event:'form_sent',item:id}}));if(ok){s.v={};s.files=[]}s.pct=0;if(!here(id))return;
   if(ok)return paint(id,1);const b=$('aps');b.removeAttribute('aria-disabled');b.firstChild.textContent=a.b;progress(id);trouble(id);$('apb').scrollIntoView({block:'center'})};
  s.st='sending';s.err='';s.pct=0;trouble(id);const b=$('aps');b.setAttribute('aria-disabled','true');b.firstChild.textContent='Sending…';
  if(!live)return end(false,'This is a preview, so nothing was sent.');
