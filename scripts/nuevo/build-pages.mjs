@@ -4,7 +4,7 @@
      node scripts/nuevo/build-pages.mjs            rebuild
      node scripts/nuevo/build-pages.mjs --check    change nothing, fail if something is out of date
 
-   Run it after ANY change to index.html, pages.js, gallery.json, legal.json, past-events.json or extras.js pages.
+   Run it after ANY change to index.html, pages.js, gallery.json, legal.json, past-events.json, extras.js pages or apply.js.
    Settings live in server/nuevo-config.js:
      BASE     '/nuevo/' today, '/' when the new site becomes the front page. The only thing to change for the move.
      NOINDEX  true keeps the whole thing out of Google. Set it to false on launch day.
@@ -21,11 +21,11 @@ const events = json('past-events.json').events, albums = json('gallery.json').al
 /* pages added by extras.js (BRX.pages), when they can be read without a browser */
 const extra = {};
 try {
-  const box = { console, setTimeout, clearTimeout, URL, Intl }; box.window = box; box.addEventListener = () => {}; box.dispatchEvent = () => {};
-  vm.runInNewContext(readFileSync(DIR + 'extras.js', 'utf8'), box, { timeout: 2000 });
+  const box = { console, fetch: () => new Promise(() => {}), setTimeout, clearTimeout, URL, Intl }; box.window = box; box.addEventListener = () => {}; box.dispatchEvent = () => {};
+  for (const f of ['extras.js', 'apply.js']) vm.runInNewContext(readFileSync(DIR + f, 'utf8'), box, { timeout: 2000 });
   for (const [k, v] of Object.entries(box.BRX?.pages || {})) {
     if (!/^[a-z0-9-]+$/.test(k)) continue;
-    try { const r = await (typeof v === 'function' ? v() : v); if (r?.[0]) extra[k] = [String(r[0]), String(r[1] || ''), String(r[2] || '')]; } catch (e) { console.warn(`page "${k}" needs a browser, skipped: ${e.message}`); }
+    try { for (const id of [undefined, ...(v.ids || [])]) { const r = await (typeof v === 'function' ? v(id) : v); if (r?.[0]) extra[id ? k + '/' + id : k] = [r[0], r[1], r[2], r[4], r[6]].map(x => String(x || '')); } } catch (e) { console.warn(`page "${k}" needs a browser, skipped: ${e.message}`); }
   }
 } catch (e) { console.warn('extras.js needs a browser, its pages were skipped:', e.message); }
 

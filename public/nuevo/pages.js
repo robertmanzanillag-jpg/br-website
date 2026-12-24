@@ -155,7 +155,7 @@ const root=live?new URL(document.baseURI):new URL('https://preview.invalid/'),na
 let at=null,run=0,busy=true;
 const extra=k=>{const p=window.BRX?.pages;return p&&Object.hasOwn(p,k)?p[k]:null},known=k=>Object.hasOwn(T,k)||!!extra(k)||[...main.querySelectorAll('[data-p]')].some(s=>s.dataset.p.split(' ').includes(k)&&!dir[k]);
 const word=s=>{try{return decodeURIComponent(s)}catch{return s}};
-const fromHash=h=>{h=word(h.replace(/^#/,''))||'home';const m=h.match(/^(event|resident|album)-(.+)$/);return m?{k:m[1],id:m[2]}:known(h)?{k:h}:null};
+const fromHash=h=>{h=word(h.replace(/^#/,''))||'home';const m=h.match(/^(event|resident|album)-(.+)$/);return m?{k:m[1],id:m[2]}:known(h)?{k:h}:extra(h.split('-')[0])?{k:h.split('-')[0],id:h.slice(h.indexOf('-')+1)}:null};
 const fromPath=u=>{if(u.origin!==root.origin||!(u.pathname+'/').startsWith(root.pathname))return null;const[a,b,c]=u.pathname.slice(root.pathname.length).replace(/index\.html$/,'').split('/').filter(Boolean).map(word);
  if(!a)return{k:'home'};if(c)return null;if(b){const k=Object.keys(dir).find(k=>dir[k]===a);return k?{k,id:k==='event'?(b.match(/[0-9a-f]{8}-[0-9a-f-]{27}$/i)||b.match(/[^-]+$/)||[b])[0]:b}:extra(a)?{k:a,id:b}:null}
  return known(a)?{k:a}:null};
